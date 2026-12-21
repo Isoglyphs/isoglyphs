@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ascender</key>
+    <integer>762</integer>
+    <key>capHeight</key>
+    <integer>657</integer>
+    <key>copyright</key>
+    <string>Copyright 2026 Boyan Angelov and the Isoglyphs contributors</string>
+    <key>descender</key>
+    <integer>-238</integer>
+    <key>familyName</key>
+    <string>Isoglyphs</string>
+    <key>note</key>
+    <string>Derived from glyphs/*.py by build/build_font.py. Edit the code, not this UFO.</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
+    <key>openTypeNameVersion</key>
+    <string>Version 1.000; dictionary 1.0.0</string>
+    <key>styleName</key>
+    <string>Regular</string>
+    <key>unitsPerEm</key>
+    <integer>1000</integer>
+    <key>versionMajor</key>
+    <integer>1</integer>
+    <key>versionMinor</key>
+    <integer>0</integer>
+    <key>xHeight</key>
+    <integer>473</integer>
+  </dict>
+</plist>

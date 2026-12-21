@@ -1,0 +1,65 @@
+{
+  "description": "Mappings removed or moved in a MAJOR release. Each entry keeps the old glyph, code point and term so encoded text can still be read. See GOVERNANCE.md.",
+  "entries": [
+    {
+      "id": "emergence",
+      "term": "emergence",
+      "old_glyph": "∧",
+      "old_codepoint": "U+2227",
+      "old_unicode_name": "LOGICAL AND",
+      "new_glyph": "△",
+      "new_codepoint": "U+25B3",
+      "date": "2026-10-06",
+      "release": "pre-1.0 (book drafts)",
+      "reason": "∧ is read as logical AND by academic readers; △ keeps the silhouette and renders as widely."
+    },
+    {
+      "id": "delay",
+      "term": "delay",
+      "old_glyph": "⇠",
+      "old_codepoint": "U+21E0",
+      "old_unicode_name": "LEFTWARDS DASHED ARROW",
+      "new_glyph": "⇢",
+      "new_codepoint": "U+21E2",
+      "date": "2026-10-06",
+      "release": "pre-1.0 (book drafts)",
+      "reason": "Delay qualifies a causal link, so it should point the same way as ⇀ causal."
+    },
+    {
+      "id": "learning",
+      "term": "learning / adaptation",
+      "old_glyph": "⤳",
+      "old_codepoint": "U+2933",
+      "old_unicode_name": "WAVE ARROW POINTING DIRECTLY RIGHT",
+      "new_glyph": "↝",
+      "new_codepoint": "U+219D",
+      "date": "2026-10-06",
+      "release": "pre-1.0 (book drafts)",
+      "reason": "Same wave-arrow picture; ⤳ is missing from DejaVu Sans and Menlo, ↝ renders almost everywhere."
+    },
+    {
+      "id": "stock",
+      "term": "stock / flow",
+      "old_glyph": "⊠",
+      "old_codepoint": "U+22A0",
+      "old_unicode_name": "SQUARED TIMES",
+      "new_glyph": "⬓",
+      "new_codepoint": "U+2B13",
+      "date": "2026-10-06",
+      "release": "pre-1.0 (book drafts)",
+      "reason": "The × in ⊠ carried no meaning; ⬓ shows a tank with a level (Forrester/Meadows bathtub), matching the drawn glyph."
+    },
+    {
+      "id": "tipping-point",
+      "term": "tipping point",
+      "old_glyph": "↯",
+      "old_codepoint": "U+21AF",
+      "old_unicode_name": "DOWNWARDS ZIGZAG ARROW",
+      "new_glyph": "↷",
+      "new_codepoint": "U+21B7",
+      "date": "2026-10-10",
+      "release": "pre-1.0 (book drafts)",
+      "reason": "The zigzag lightning bolt reads like a far-right Sig rune; ↷ (an arrow going over the top and down) matches the ball-on-a-crest drawing and renders in all fallback fonts."
+    }
+  ]
+}

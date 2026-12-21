@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use the Isoglyphs dictionary or font, please cite it as below."
+title: "Isoglyphs: companion font and dictionary for an inline cybernetic notation"
+type: software
+version: 1.0.0
+date-released: 2026-11-11
+authors:
+  - family-names: Angelov
+    given-names: Boyan
+license:
+  - OFL-1.1
+  - CC-BY-4.0
+keywords:
+  - cybernetics
+  - systems thinking
+  - notation
+  - font
+  - Unicode
+abstract: >-
+  A versioned dictionary of 32 glyphs for cybernetic and complex-systems
+  structures, used inline in prose, with an open companion font (SIL OFL 1.1)
+  that redraws the standard Unicode code points. The dictionary data is
+  licensed CC BY 4.0.
+repository-code: "https://github.com/Isoglyphs/isoglyphs"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Reading in Systems: An Inline Glyph Notation for Recognising Structure Across Domains"
+  authors:
+    - family-names: Angelov
+      given-names: Boyan
+      orcid: "https://orcid.org/0000-0001-5068-4234"
+    - family-names: Espinosa
+      given-names: Angela
+      orcid: "https://orcid.org/0000-0002-5200-7613"
+  year: 2026
+  version: "1.0.0"
+  doi: 10.5281/zenodo.24978653
+  repository: Zenodo
+# At the first public release: add identifiers (the Zenodo concept DOI).

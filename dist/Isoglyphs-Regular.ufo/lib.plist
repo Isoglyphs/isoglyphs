@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>public.glyphOrder</key>
+    <array>
+      <string>.notdef</string>
+      <string>space</string>
+      <string>uni2AEF</string>
+      <string>uni21BA</string>
+      <string>uni29C9</string>
+      <string>uni229C</string>
+      <string>uni21CA</string>
+      <string>uni21C8</string>
+      <string>uni25A1</string>
+      <string>uni25CE</string>
+      <string>uni25B3</string>
+      <string>uni2295</string>
+      <string>uni21B7</string>
+      <string>uni21C0</string>
+      <string>uni21E2</string>
+      <string>uni2297</string>
+      <string>uni22A1</string>
+      <string>uni229B</string>
+      <string>uni2221</string>
+      <string>uni25A0</string>
+      <string>uni2299</string>
+      <string>uni2B1A</string>
+      <string>uni24D8</string>
+      <string>uni223F</string>
+      <string>uni21CC</string>
+      <string>uni2237</string>
+      <string>uni22A4</string>
+      <string>uni29C8</string>
+      <string>uni219D</string>
+      <string>uni27E1</string>
+      <string>uni2293</string>
+      <string>uni22D4</string>
+      <string>uni25E1</string>
+      <string>uni2B13</string>
+    </array>
+  </dict>
+</plist>

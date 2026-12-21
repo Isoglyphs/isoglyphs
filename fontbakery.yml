@@ -1,0 +1,18 @@
+# fontbakery configuration: checks excluded for this font, each with its reason.
+# Isoglyphs is a companion symbol font (32 dictionary code points + space),
+# not a text face, so checks that assume a text font do not apply.
+# Run: uv run fontbakery check-universal --configuration fontbakery.yml dist/Isoglyphs-Regular.ttf
+exclude_checks:
+  # The font deliberately covers only the dictionary code points plus space
+  # (a design constraint of the project). Text falls back to the text face for NBSP.
+  - whitespace_glyphs
+  # Expected contour counts come from conventional text-font drawings of these
+  # code points; Isoglyphs redraws them on purpose (e.g. ⊗ as a cracked ring).
+  - contour_count
+  # Symbols are used one at a time inline, never in pairs that need kerning.
+  - gpos_kerning_info
+  # The line gap is copied from STIX Two Text so mixing the fonts in one line
+  # does not change line spacing.
+  - linegaps
+  # These are concept glyphs, not math operators; widths follow each shape.
+  - math_signs_width

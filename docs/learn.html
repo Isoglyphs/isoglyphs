@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isoglyphs learning</title>
+<meta name="description" content="Learn the 32 isoglyphs by practice: name the glyph, find the glyph, match the definition, with look-alike choices and spaced repetition.">
+<style>
+@font-face { font-family: "Isoglyphs"; src: url("fonts/Isoglyphs-Regular.woff2") format("woff2"); font-display: swap; unicode-range: U+2AEF, U+21BA, U+29C9, U+229C, U+21CA, U+21C8, U+25A1, U+25CE, U+25B3, U+2295, U+21B7, U+21C0, U+21E2, U+2297, U+22A1, U+229B, U+2221, U+25A0, U+2299, U+2B1A, U+24D8, U+223F, U+21CC, U+2237, U+22A4, U+29C8, U+219D, U+27E1, U+2293, U+22D4, U+25E1, U+2B13; }
+:root {
+  --ink: #000; --muted: #555; --line: #ccc; --paper: #fff; --region: #f4f4f4; --accent: #0645ad;
+  --ok: #0a6b2d; --bad: #a00;
+  --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --glyph: "Isoglyphs", "STIX Two Math", "Cambria Math", "Apple Symbols", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); }
+a { color: var(--accent); }
+.g { font-family: var(--glyph); }
+button, select { font: inherit; font-size: .9rem; color: inherit; background: #fff; border: 1px solid var(--line); padding: .1rem .5rem; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: baseline; padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 1.25rem; margin: 0; }
+header h1 .g { margin-right: .3rem; }
+header p { margin: 0; color: var(--muted); }
+header nav { margin-left: auto; display: flex; gap: 1rem; }
+header nav a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
+.controls label { font-size: .9rem; color: var(--muted); }
+.drills { display: flex; gap: .25rem; }
+.drills button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; min-height: calc(100vh - 9rem); }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.quiz { padding: 1.5rem 1rem; max-width: 44rem; width: 100%; margin: 0 auto; }
+.ask { color: var(--muted); font-size: .9rem; margin: 0 0 .5rem; }
+.prompt { min-height: 7rem; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--line); padding: 1rem; margin-bottom: 1rem; }
+.prompt .big { font-family: var(--glyph); font-size: 6rem; line-height: 1; }
+.prompt .inline { font-size: 1rem; }
+.prompt .term { font-size: 1.6rem; font-weight: 600; }
+.prompt .def { font-size: 1.05rem; text-align: left; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.options button { text-align: left; padding: .6rem .8rem; font-size: 1rem; display: flex; gap: .6rem; align-items: center; min-height: 3.2rem; }
+.options button .k { color: var(--muted); font-size: .8rem; }
+.options.glyphs button { justify-content: center; }
+.options.glyphs button .g { font-size: 2.4rem; line-height: 1; }
+.options.glyphs.small button .g { font-size: 1rem; }
+.options button.right { border: 2px solid var(--ok); }
+.options button.wrong { border: 2px solid var(--bad); }
+.options button:disabled { cursor: default; color: inherit; }
+.result { margin-top: 1rem; border-left: 3px solid var(--line); padding: .3rem .8rem; }
+.result[hidden] { display: none; }
+.result .v { font-weight: 600; }
+.result .v.ok { color: var(--ok); }
+.result .v.bad { color: var(--bad); }
+.result .pair { display: flex; gap: 1.5rem; margin: .5rem 0; }
+.result .pair div { text-align: center; font-size: .85rem; }
+.result .pair .g { display: block; font-size: 3rem; line-height: 1.1; }
+.result p { margin: .3rem 0; font-size: .95rem; }
+.next { margin-top: .8rem; }
+.hint { color: var(--muted); font-size: .85rem; }
+kbd { font: .8rem ui-monospace, Menlo, monospace; border: 1px solid var(--line); padding: 0 .25rem; }
+aside { border-left: 1px solid var(--line); padding: 1rem; }
+@media (max-width: 900px) { aside { border-left: 0; border-top: 1px solid var(--line); } }
+aside h2 { font-size: .9rem; margin: 1.1rem 0 .4rem; }
+aside h2:first-child { margin-top: 0; }
+.grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+.grid span { font-family: var(--glyph); text-align: center; font-size: 1.2rem; padding: .15rem 0; border: 1px solid var(--line); }
+.grid .b1 { background: #e8eef9; } .grid .b2 { background: #c9d7f0; } .grid .b3 { background: #9db6e3; } .grid .b4 { background: #6b8fd0; color: #fff; }
+.grid .out { opacity: .25; }
+.legend { font-size: .8rem; color: var(--muted); margin: .3rem 0 0; }
+.stats p { margin: .2rem 0; font-size: .9rem; }
+ul.conf { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+ul.conf li { padding: .15rem 0; border-bottom: 1px solid var(--line); }
+ul.conf .g { font-size: 1.15rem; }
+.empty { color: var(--muted); font-size: .9rem; margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+footer { padding: 1rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+.cite { border: 2px solid #000; padding: .5rem .7rem; margin: 0 0 1rem; font-size: .9rem; }
+.cite p { margin: .2rem 0 0; }
+
+.tour-spot { position: fixed; z-index: 1000; border-radius: 4px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .45); pointer-events: none; transition: all .2s; }
+.tour-block { position: fixed; inset: 0; z-index: 999; }
+.tour-pop { position: fixed; z-index: 1001; width: 22rem; max-width: calc(100vw - 2rem); background: #fff; color: #000; border: 1px solid #000; padding: .8rem 1rem; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.tour-pop h2 { font-size: 1rem; margin: 0 0 .3rem; }
+.tour-pop p { margin: 0 0 .7rem; }
+.tour-pop .tour-nav { display: flex; align-items: center; gap: .4rem; }
+.tour-pop .tour-n { color: #555; font-size: .8rem; margin-right: auto; }
+.tour-pop button { font: inherit; font-size: .85rem; background: #fff; border: 1px solid #ccc; padding: .1rem .55rem; cursor: pointer; }
+.tour-pop button.tour-next { background: #000; color: #fff; border-color: #000; }
+button.tourbtn { font: inherit; font-size: .85rem; background: #fff; border: 1px solid #ccc; padding: .05rem .5rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="g" aria-hidden="true">⊕</span>Isoglyphs learning</h1>
+  <p>Learn the 32 glyphs by practice.</p>
+  <nav aria-label="Pages"><a href="index.html">Explorer</a><a href="editor.html">Editor</a><a href="learn.html" aria-current="page">Learn</a><a href="agent.html">Agent skill</a><button class="tourbtn" id="tourbtn">Tour</button></nav>
+</header>
+<div class="controls">
+  <div class="drills" role="group" aria-label="Drill">
+    <button data-drill="name" aria-pressed="true">Name the glyph</button>
+    <button data-drill="find" aria-pressed="false">Find the glyph</button>
+    <button data-drill="define" aria-pressed="false">Match the definition</button>
+  </div>
+  <label>Glyphs <select id="set"></select></label>
+  <label><input type="checkbox" id="small"> text size</label>
+  <label><input type="checkbox" id="alike" checked> look-alike choices</label>
+</div>
+<main>
+  <section class="quiz" aria-live="polite">
+    <p class="ask" id="ask"></p>
+    <div class="prompt" id="prompt"></div>
+    <div class="options" id="options"></div>
+    <div class="result" id="result" hidden></div>
+    <p class="hint">Answer with <kbd>1</kbd>–<kbd>4</kbd>, continue with <kbd>Enter</kbd>.</p>
+  </section>
+  <aside>
+    <h2>Progress in this drill</h2>
+    <div class="grid" id="grid"></div>
+    <p class="legend">Darker means better known. A glyph counts as learned after three right answers in a row.</p>
+    <h2>Statistics</h2>
+    <div class="stats" id="stats"></div>
+    <h2>Most often confused</h2>
+    <div id="conf"></div>
+    <div class="acts">
+      <button id="export" title="Every answer: time, drill, target, choices, answer, response time">Download answers (CSV)</button>
+      <button id="reset">Reset progress</button>
+    </div>
+  </aside>
+</main>
+<footer>
+  Isoglyphs dictionary version <span id="ver"></span>, <span id="lic"></span>. Progress and answers are kept in this browser only.
+<br>Cite: Angelov, B., & Espinosa, A. (2026). Reading in Systems: An Inline Glyph Notation for Recognising Structure Across Domains (Version 1.0.0) [Preprint]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24978653">https://doi.org/10.5281/zenodo.24978653</a>
+</footer>
+<script id="data" type="application/json">{"version": "1.0.0", "license": "CC-BY-4.0", "entries": [{"id": "control-lever", "glyph": "⫯", "codepoint": "U+2AEF", "term": "control lever", "definition": "A point in a system where deliberate intervention can shift its behaviour, with effects ranging from cosmetic to transformational depending on where the lever sits.", "family": "architectural elements"}, {"id": "feedback-loop", "glyph": "↺", "codepoint": "U+21BA", "term": "feedback loop", "definition": "A circular causal arrangement in which a system's output is routed back as one of its inputs; reinforcing loops amplify trends, balancing loops counteract them.", "family": "structures and dynamics"}, {"id": "variety", "glyph": "⧉", "codepoint": "U+29C9", "term": "variety", "definition": "The number of distinguishable states a system can occupy; the measure of how much a regulator must match to control it.", "family": "architectural elements"}, {"id": "requisite-variety", "glyph": "⊜", "codepoint": "U+229C", "term": "requisite variety", "definition": "The match between the variety of a regulator and the variety of the disturbances it has to handle. By Ashby's law, a regulator without this match cannot keep the system within bounds.", "family": "architectural elements"}, {"id": "attenuation", "glyph": "⇊", "codepoint": "U+21CA", "term": "attenuation", "definition": "The reduction of variety in a signal or system before it interacts with another, so that the receiver can absorb what arrives. This is the saving mechanism when dealing with complexity.", "family": "structures and dynamics"}, {"id": "amplification", "glyph": "⇈", "codepoint": "U+21C8", "term": "amplification", "definition": "The increase of variety or signal so that a small regulating action can act on a large system; the inverse of attenuation. This is like a lever used on a tipping point.", "family": "structures and dynamics"}, {"id": "white-box-system", "glyph": "□", "codepoint": "U+25A1", "term": "white box system", "definition": "A system whose internal workings are accessible to the observer, so that its behaviour can be explained by reference to its parts. By definition, emergent properties also become apparent.", "family": "epistemic stances"}, {"id": "goal", "glyph": "◎", "codepoint": "U+25CE", "term": "goal", "definition": "The state or trajectory a system is steered toward, whether designed in by its makers or emergent from its dynamics.", "family": "architectural elements"}, {"id": "emergence", "glyph": "△", "codepoint": "U+25B3", "term": "emergence", "definition": "A property of the whole that is absent from any of its parts, arising from how the parts interact.", "family": "structures and dynamics"}, {"id": "complex-system", "glyph": "⊕", "codepoint": "U+2295", "term": "complex system", "definition": "A system whose macroscopic behaviour arises from the interactions of many parts and cannot be inferred by studying the parts in isolation.", "family": "root"}, {"id": "tipping-point", "glyph": "↷", "codepoint": "U+21B7", "term": "tipping point", "definition": "A threshold beyond which a small additional perturbation flips a system into a qualitatively different and often irreversible state.", "family": "structures and dynamics"}, {"id": "causal", "glyph": "⇀", "codepoint": "U+21C0", "term": "causal relation", "definition": "A directed influence relation between two parts of a system, where a change in one produces a change in the other.", "family": "atomic relations"}, {"id": "delay", "glyph": "⇢", "codepoint": "U+21E2", "term": "delay", "definition": "The gap in time between a cause and its effect, often the source of misjudgement when systems are read as if they responded instantly.", "family": "atomic relations"}, {"id": "fragile", "glyph": "⊗", "codepoint": "U+2297", "term": "fragile", "definition": "A system that breaks under volatility, errors, or stress, losing capacity rather than maintaining or gaining it.", "family": "response stances"}, {"id": "robust", "glyph": "⊡", "codepoint": "U+22A1", "term": "robust", "definition": "A system that resists volatility, errors, or stress without losing capacity, but also without improving.", "family": "response stances"}, {"id": "antifragile", "glyph": "⊛", "codepoint": "U+229B", "term": "antifragile", "definition": "A system that gains from disorder, improving its capacity in response to controlled exposure to volatility, errors, or stress.", "family": "response stances"}, {"id": "signal", "glyph": "∡", "codepoint": "U+2221", "term": "signal / measurement", "definition": "An observation extracted from a system, made informative by being read against expected variation.", "family": "architectural elements"}, {"id": "black-box-system", "glyph": "■", "codepoint": "U+25A0", "term": "black box system", "definition": "A system whose internal workings are not accessible to the observer, so that its behaviour can only be inferred from inputs and outputs.", "family": "epistemic stances"}, {"id": "observer", "glyph": "⊙", "codepoint": "U+2299", "term": "observer", "definition": "The position from which a system is distinguished, measured, and described; what counts as signal, boundary, or goal depends on who is observing and from where.", "family": "distinctions"}, {"id": "boundary", "glyph": "⬚", "codepoint": "U+2B1A", "term": "boundary", "definition": "The distinction that separates a system from its environment and/or another system; every system claim presupposes a choice of where the inside ends.", "family": "distinctions"}, {"id": "information", "glyph": "ⓘ", "codepoint": "U+24D8", "term": "information", "definition": "Anything that reduces the receiver's uncertainty about a system, or changes its expectation of what comes next.", "family": "architectural elements"}, {"id": "noise", "glyph": "∿", "codepoint": "U+223F", "term": "noise", "definition": "Variation in a signal that obscures rather than informs, raising the receiver's uncertainty rather than reducing it. The “fog of war” affecting information flows adversely.", "family": "architectural elements"}, {"id": "homeostasis", "glyph": "⇌", "codepoint": "U+21CC", "term": "homeostasis", "definition": "A system's maintenance of an internal state within tolerable bounds despite external perturbations, achieved by balancing feedback.", "family": "structures and dynamics"}, {"id": "network", "glyph": "∷", "codepoint": "U+2237", "term": "decentralisation", "definition": "An organisational form in which decisions, control, and influence are distributed across many nodes rather than concentrated in a single hierarchy.", "family": "organisational forms"}, {"id": "centralized-control", "glyph": "⊤", "codepoint": "U+22A4", "term": "centralised control", "definition": "A structure in which authority concentrates at a single point and propagates downward through subordinate units; the organisational opposite of decentralized governance.", "family": "organisational forms"}, {"id": "subsystem", "glyph": "⧈", "codepoint": "U+29C8", "term": "subsystem", "definition": "A part of a larger system that itself has system-like structure and behaviour, often with its own internal feedback and goals.", "family": "structural part"}, {"id": "learning", "glyph": "↝", "codepoint": "U+219D", "term": "learning / adaptation", "definition": "A system's modification of its own structure or behaviour in response to information about its environment, so that future performance differs from past.", "family": "structures and dynamics"}, {"id": "self-organization", "glyph": "⟡", "codepoint": "U+27E1", "term": "self-organization", "definition": "The arising of ordered structure from local interactions among parts, without a central designer or top-down plan.", "family": "structures and dynamics"}, {"id": "constraint", "glyph": "⊓", "codepoint": "U+2293", "term": "constraint", "definition": "A limit that rules out some of the states a system could otherwise occupy. Variety counts the states that remain possible, and a constraint is what removes the others.", "family": "architectural elements"}, {"id": "path-dependence", "glyph": "⋔", "codepoint": "U+22D4", "term": "path dependence / hysteresis", "definition": "The dependence of a system's present state on its particular history, such that outcomes cannot be reversed simply by reversing the cause.", "family": "structures and dynamics"}, {"id": "resilience", "glyph": "◡", "codepoint": "U+25E1", "term": "resilience", "definition": "A system's capacity to absorb disturbance and reorganize while retaining its essential function and identity, as distinct from merely resisting it.", "family": "response stances"}, {"id": "stock", "glyph": "⬓", "codepoint": "U+2B13", "term": "stock / flow", "definition": "An accumulation (stock) and the rate at which it fills or drains (flow); the basic building blocks of system dynamics.", "family": "architectural elements"}], "groups": {"circled": ["complex-system", "fragile", "antifragile", "observer", "requisite-variety", "goal", "information", "control-lever"], "squared": ["white-box-system", "black-box-system", "robust", "stock", "subsystem", "variety", "boundary", "constraint"], "arrows": ["causal", "delay", "learning", "attenuation", "amplification", "homeostasis", "feedback-loop", "tipping-point"]}}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const E = D.entries, BY = Object.fromEntries(E.map(e => [e.id, e]));
+const GROUP_OF = {};
+for (const [g, ids] of Object.entries(D.groups)) for (const id of ids) GROUP_OF[id] = g;
+const KEY = "isoglyphs-learn";
+const DRILLS = {
+  name: "Which concept does this glyph stand for?",
+  find: "Which glyph stands for this concept?",
+  define: "Which glyph matches this definition?",
+};
+document.getElementById("ver").textContent = D.version;
+document.getElementById("lic").textContent = D.license;
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(Infinity)) if (k !== null && k !== undefined && k !== false) n.append(k);
+  return n;
+}
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---------- stored state ----------
+let S = { boxes: {}, trials: [], settings: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+const settings = Object.assign({ drill: "name", set: "all", small: false, alike: true }, S.settings);
+const box = id => (S.boxes[settings.drill] || {})[id] || 0;
+function setBox(id, b) { (S.boxes[settings.drill] ||= {})[id] = b; }
+
+// ---------- sets ----------
+const SETS = [["all", "All 32", E.map(e => e.id)]];
+for (const [g, ids] of Object.entries(D.groups)) SETS.push(["group:" + g, `Look-alikes: ${g}`, ids]);
+for (const f of [...new Set(E.map(e => e.family))]) SETS.push(["family:" + f, `Family: ${f}`, E.filter(e => e.family === f).map(e => e.id)]);
+const setSel = document.getElementById("set");
+for (const [v, label, ids] of SETS) setSel.append(el("option", { value: v }, `${label} (${ids.length})`));
+const pool = () => (SETS.find(s => s[0] === settings.set) || SETS[0])[2];
+
+// ---------- choosing a question ----------
+const WEIGHT = [16, 8, 4, 2, 1];
+let Q = null, last = null;
+function pick() {
+  const ids = pool().filter(id => id !== last || pool().length === 1);
+  let r = Math.random() * ids.reduce((s, id) => s + WEIGHT[box(id)], 0);
+  for (const id of ids) if ((r -= WEIGHT[box(id)]) < 0) return id;
+  return ids[ids.length - 1];
+}
+function distractors(id) {
+  const t = BY[id], others = E.filter(e => e.id !== id);
+  let near = [];
+  if (settings.alike) {
+    const g = GROUP_OF[id];
+    near = shuffle(others.filter(e => (g && GROUP_OF[e.id] === g) || e.family === t.family));
+  }
+  const rest = shuffle(others.filter(e => !near.includes(e)));
+  return [...near, ...rest].slice(0, 3);
+}
+function ask() {
+  const id = pick();
+  last = id;
+  Q = { id, options: shuffle([BY[id], ...distractors(id)]), t0: performance.now(), answered: false };
+  draw();
+}
+
+// ---------- drawing ----------
+function draw() {
+  const t = BY[Q.id], d = settings.drill;
+  document.getElementById("ask").textContent = DRILLS[d];
+  const prompt = document.getElementById("prompt");
+  if (d === "name") prompt.replaceChildren(settings.small
+    ? el("p", { class: "inline" }, "In the passage the structure is marked ( ", el("span", { class: "g" }, t.glyph), " ) on its first appearance.")
+    : el("span", { class: "big", "aria-label": "glyph " + t.codepoint }, t.glyph));
+  else if (d === "find") prompt.replaceChildren(el("span", { class: "term" }, t.term));
+  else prompt.replaceChildren(el("p", { class: "def" }, t.definition));
+  const opts = document.getElementById("options");
+  opts.className = "options" + (d === "name" ? "" : " glyphs") + (settings.small && d !== "name" ? " small" : "");
+  opts.replaceChildren(...Q.options.map((e, k) => el("button", { "data-id": e.id, onclick: () => answer(k) },
+    el("span", { class: "k" }, k + 1),
+    d === "name" ? el("span", {}, e.term) : el("span", { class: "g" }, e.glyph))));
+  document.getElementById("result").hidden = true;
+  Q.t0 = performance.now();
+}
+function answer(k) {
+  if (!Q || Q.answered) return;
+  Q.answered = true;
+  const ms = Math.round(performance.now() - Q.t0);
+  const chosen = Q.options[k], t = BY[Q.id], ok = chosen.id === t.id;
+  setBox(t.id, ok ? Math.min(4, box(t.id) + 1) : 0);
+  S.trials.push({ time: new Date().toISOString(), drill: settings.drill, size: settings.small ? "text" : "large",
+    alike: settings.alike, target: t.id, options: Q.options.map(e => e.id), answer: chosen.id, correct: ok, ms });
+  if (S.trials.length > 20000) S.trials.splice(0, S.trials.length - 20000);
+  save();
+  for (const b of document.querySelectorAll("#options button")) {
+    b.disabled = true;
+    if (b.dataset.id === t.id) b.classList.add("right");
+    else if (b.dataset.id === chosen.id) b.classList.add("wrong");
+  }
+  const res = document.getElementById("result");
+  res.replaceChildren(
+    el("p", { class: "v " + (ok ? "ok" : "bad") }, ok ? "Right." : "Not quite."),
+    el("div", { class: "pair" },
+      el("div", {}, el("span", { class: "g" }, t.glyph), t.term),
+      ok ? null : el("div", {}, el("span", { class: "g" }, chosen.glyph), "you chose: " + chosen.term)),
+    el("p", {}, t.definition),
+    el("p", {}, el("a", { href: "index.html#" + t.id }, "Open in the explorer")),
+    el("button", { class: "next", onclick: ask }, "Next →"));
+  res.hidden = false;
+  res.querySelector(".next").focus();
+  progress();
+}
+function progress() {
+  const inSet = new Set(pool());
+  document.getElementById("grid").replaceChildren(...E.map(e => el("span", {
+    class: "b" + box(e.id) + (inSet.has(e.id) ? "" : " out"), title: `${e.term}: box ${box(e.id)} of 4`,
+  }, e.glyph)));
+  const learned = pool().filter(id => box(id) >= 3).length;
+  const mine = S.trials.filter(t => t.drill === settings.drill);
+  const recent = mine.slice(-50);
+  const times = recent.filter(t => t.correct).map(t => t.ms).sort((a, b) => a - b);
+  const median = times.length ? times[Math.floor(times.length / 2)] : null;
+  document.getElementById("stats").replaceChildren(
+    el("p", {}, `Learned: ${learned} of ${pool().length} in this set`),
+    el("p", {}, `Answers in this drill: ${mine.length}`),
+    recent.length ? el("p", {}, `Last ${recent.length}: ${Math.round(100 * recent.filter(t => t.correct).length / recent.length)}% right` +
+      (median !== null ? `, median ${(median / 1000).toFixed(1)} s when right` : "")) : "");
+  const pairs = new Map();
+  for (const t of S.trials) if (!t.correct) {
+    const k = [t.target, t.answer].sort().join("|");
+    pairs.set(k, (pairs.get(k) || 0) + 1);
+  }
+  const top = [...pairs].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  document.getElementById("conf").replaceChildren(top.length
+    ? el("ul", { class: "conf" }, top.map(([k, n]) => { const [a, b] = k.split("|").map(id => BY[id]);
+        return el("li", {}, el("span", { class: "g" }, a.glyph), ` ${a.term} / `, el("span", { class: "g" }, b.glyph), ` ${b.term} ×${n}`); }))
+    : el("p", { class: "empty" }, "No mix-ups yet."));
+}
+
+// ---------- controls ----------
+function applySettings() {
+  S.settings = settings;
+  save();
+  for (const b of document.querySelectorAll(".drills button")) b.setAttribute("aria-pressed", b.dataset.drill === settings.drill);
+  setSel.value = settings.set;
+  document.getElementById("small").checked = settings.small;
+  document.getElementById("alike").checked = settings.alike;
+  progress();
+  ask();
+}
+for (const b of document.querySelectorAll(".drills button")) b.addEventListener("click", () => { settings.drill = b.dataset.drill; applySettings(); });
+setSel.addEventListener("change", () => { settings.set = setSel.value; applySettings(); });
+document.getElementById("small").addEventListener("change", ev => { settings.small = ev.target.checked; applySettings(); });
+document.getElementById("alike").addEventListener("change", ev => { settings.alike = ev.target.checked; applySettings(); });
+document.addEventListener("keydown", ev => {
+  if (ev.target.closest && ev.target.closest("select, input")) return;
+  if (!Q) return;
+  if (!Q.answered && /^[1-4]$/.test(ev.key)) { ev.preventDefault(); answer(+ev.key - 1); }
+  else if (Q.answered && ev.key === "Enter" && !(ev.target.classList && ev.target.classList.contains("next"))) { ev.preventDefault(); ask(); }
+});
+document.getElementById("export").addEventListener("click", () => {
+  const cols = ["time", "drill", "size", "alike", "target", "options", "answer", "correct", "ms"];
+  const csv = [cols.join(",")].concat(S.trials.map(t => cols.map(c => {
+    const v = Array.isArray(t[c]) ? t[c].join(" ") : String(t[c]);
+    return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }).join(","))).join("\n") + "\n";
+  const a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "isoglyphs-answers.csv" });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Forget all progress and logged answers in this browser?")) return;
+  S = { boxes: {}, trials: [], settings };
+  save();
+  applySettings();
+});
+if (!SETS.some(s => s[0] === settings.set)) settings.set = "all";
+applySettings();
+</script>
+<script>
+
+function isoTour(key, steps, auto) {
+  const $ = s => s ? document.querySelector(s) : null;
+  let i = 0, spot, pop, block;
+  const seen = () => { try { return localStorage.getItem(key) === "1"; } catch (_) { return true; } };
+  const mark = () => { try { localStorage.setItem(key, "1"); } catch (_) {} };
+  function end() {
+    mark();
+    for (const n of [spot, pop, block]) n && n.remove();
+    spot = pop = block = null;
+    document.removeEventListener("keydown", keys, true);
+    removeEventListener("resize", place);
+  }
+  function keys(ev) {
+    if (ev.key === "Escape") end();
+    else if (ev.key === "ArrowRight" || ev.key === "Enter") go(i + 1);
+    else if (ev.key === "ArrowLeft") go(i - 1);
+    else return;
+    ev.preventDefault(); ev.stopPropagation();
+  }
+  function place() {
+    if (!pop) return;
+    const t = $(steps[i].sel), W = innerWidth, H = innerHeight, m = 12;
+    if (!t) {
+      spot.style.cssText = "left:50%;top:50%;width:0;height:0";
+      pop.style.left = Math.max(16, (W - pop.offsetWidth) / 2) + "px";
+      pop.style.top = Math.max(16, (H - pop.offsetHeight) / 2) + "px";
+      return;
+    }
+    const r = t.getBoundingClientRect();
+    const top = Math.max(4, r.top - 6), bottom = Math.min(H - 4, r.bottom + 6);
+    Object.assign(spot.style, { left: (r.left - 6) + "px", top: top + "px", width: (r.width + 12) + "px", height: (bottom - top) + "px" });
+    const ph = pop.offsetHeight, pw = pop.offsetWidth;
+    let y;
+    if (bottom + m + ph < H) y = bottom + m;
+    else if (top - m - ph > 0) y = top - m - ph;
+    else if (r.right + m + pw < W) { pop.style.left = (r.right + m) + "px"; pop.style.top = Math.max(16, Math.min(H - ph - 16, r.top)) + "px"; return; }
+    else y = H - ph - 16;
+    pop.style.top = y + "px";
+    pop.style.left = Math.max(16, Math.min(W - pw - 16, r.left)) + "px";
+  }
+  function go(n) {
+    const dir = n >= i ? 1 : -1;
+    while (n >= 0 && n < steps.length && steps[n].sel && !$(steps[n].sel)) n += dir;
+    if (n < 0) return;
+    if (n >= steps.length) return end();
+    i = n;
+    const s = steps[i], t = $(s.sel);
+    if (t) t.scrollIntoView({ block: "nearest" });
+    pop.replaceChildren();
+    const h = document.createElement("h2"); h.textContent = s.title;
+    const p = document.createElement("p"); p.textContent = s.text;
+    const nav = document.createElement("div"); nav.className = "tour-nav";
+    const num = document.createElement("span"); num.className = "tour-n"; num.textContent = `${i + 1} of ${steps.length}`;
+    const btn = (label, cls, f) => { const b = document.createElement("button"); b.textContent = label; b.className = cls; b.onclick = f; return b; };
+    nav.append(num, btn("Skip", "", end));
+    if (i > 0) nav.append(btn("Back", "", () => go(i - 1)));
+    nav.append(btn(i === steps.length - 1 ? "Done" : "Next", "tour-next", () => go(i + 1)));
+    pop.append(h, p, nav);
+    pop.querySelector(".tour-next").focus();
+    requestAnimationFrame(place);
+  }
+  function start() {
+    if (pop) end();
+    block = document.createElement("div"); block.className = "tour-block";
+    spot = document.createElement("div"); spot.className = "tour-spot";
+    pop = document.createElement("div"); pop.className = "tour-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Page tour");
+    document.body.append(block, spot, pop);
+    document.addEventListener("keydown", keys, true);
+    addEventListener("resize", place);
+    go(0);
+  }
+  const b = document.getElementById("tourbtn");
+  if (b) b.addEventListener("click", start);
+  if (auto && !seen() && !/[?&]notour\b/.test(location.search)) setTimeout(start, 400);
+}
+
+isoTour("isoglyphs-tour-learn", [{"title": "Learn the isoglyphs", "text": "Short drills that teach the 32 glyphs, with most practice on the ones you find hardest."}, {"sel": ".drills", "title": "Three drills", "text": "Name a glyph, find the glyph for a term, or match a definition to its glyph."}, {"sel": ".controls", "title": "Make it harder", "text": "Practise one family or look-alike group, show glyphs at text size, and keep look-alike choices on to train the fine distinctions."}, {"sel": ".quiz", "title": "Answer", "text": "Click an answer or press 1 to 4, then Enter for the next one. Mistakes show the two glyphs side by side."}, {"sel": "aside", "title": "Your progress", "text": "Darker glyphs are better known; the list shows what you mix up most. Answers stay in this browser, and you can download them as CSV."}], true);
+</script>
+</body>
+</html>

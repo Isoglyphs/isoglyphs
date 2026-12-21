@@ -1,0 +1,963 @@
+{
+  "name": "isoglyphs-dictionary",
+  "version": "1.0.0",
+  "source": "Boyan Angelov, Study of Progress, chapter 'A Metalanguage' (dictionary table) and Appendix (Connected to relations)",
+  "license": "CC-BY-4.0",
+  "pending_decisions": [
+    "bottleneck (⧖ U+29D6 used in earlier Substack essay): add as entry 33 or drop"
+  ],
+  "entries": [
+    {
+      "id": "control-lever",
+      "glyph": "⫯",
+      "codepoint": "U+2AEF",
+      "unicode_name": "VERTICAL LINE WITH CIRCLE ABOVE",
+      "term": "control lever",
+      "definition": "A point in a system where deliberate intervention can shift its behaviour, with effects ranging from cosmetic to transformational depending on where the lever sits.",
+      "rationale": "A lever with a knob, standing on a base: a point where a small deliberate push can move the whole system (Meadows's leverage points).",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "signal",
+          "goal",
+          "requisite-variety"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Meadows 1999",
+          "bibkey": "meadows1999leverage"
+        }
+      ]
+    },
+    {
+      "id": "feedback-loop",
+      "glyph": "↺",
+      "codepoint": "U+21BA",
+      "unicode_name": "ANTICLOCKWISE OPEN CIRCLE ARROW",
+      "term": "feedback loop",
+      "definition": "A circular causal arrangement in which a system's output is routed back as one of its inputs; reinforcing loops amplify trends, balancing loops counteract them.",
+      "rationale": "An arrow that comes back round to where it started: output routed back as input.",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "network"
+        ],
+        "siblings": [],
+        "smaller": [
+          "causal",
+          "delay",
+          "homeostasis",
+          "tipping-point",
+          "learning"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Meadows 2008",
+          "bibkey": "meadows2008thinking"
+        }
+      ]
+    },
+    {
+      "id": "variety",
+      "glyph": "⧉",
+      "codepoint": "U+29C9",
+      "unicode_name": "TWO JOINED SQUARES",
+      "term": "variety",
+      "definition": "The number of distinguishable states a system can occupy; the measure of how much a regulator must match to control it.",
+      "rationale": "Two overlapping squares: more than one distinguishable state at once, the quantity a regulator has to match.",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "information",
+          "signal",
+          "noise"
+        ],
+        "smaller": [
+          "attenuation"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Ashby 1956",
+          "bibkey": "ashby1956introduction"
+        }
+      ]
+    },
+    {
+      "id": "requisite-variety",
+      "glyph": "⊜",
+      "codepoint": "U+229C",
+      "unicode_name": "CIRCLED EQUALS",
+      "term": "requisite variety",
+      "definition": "The match between the variety of a regulator and the variety of the disturbances it has to handle. By Ashby's law, a regulator without this match cannot keep the system within bounds.",
+      "rationale": "Two equal bars held inside a ring: the regulator's variety must equal the variety it faces. Ashby's law: only variety absorbs variety.",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "variety"
+        ],
+        "siblings": [
+          "control-lever",
+          "goal"
+        ],
+        "smaller": [
+          "attenuation",
+          "amplification"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Ashby 1956",
+          "bibkey": "ashby1956introduction"
+        }
+      ]
+    },
+    {
+      "id": "attenuation",
+      "glyph": "⇊",
+      "codepoint": "U+21CA",
+      "unicode_name": "DOWNWARDS PAIRED ARROWS",
+      "term": "attenuation",
+      "definition": "The reduction of variety in a signal or system before it interacts with another, so that the receiver can absorb what arrives. This is the saving mechanism when dealing with complexity.",
+      "rationale": "Two arrows narrowing downwards: variety reduced before it reaches the receiver (Beer's attenuator).",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "variety",
+          "requisite-variety"
+        ],
+        "siblings": [
+          "amplification",
+          "information",
+          "signal",
+          "noise"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Beer 1979",
+          "bibkey": "beer1979heart"
+        }
+      ]
+    },
+    {
+      "id": "amplification",
+      "glyph": "⇈",
+      "codepoint": "U+21C8",
+      "unicode_name": "UPWARDS PAIRED ARROWS",
+      "term": "amplification",
+      "definition": "The increase of variety or signal so that a small regulating action can act on a large system; the inverse of attenuation. This is like a lever used on a tipping point.",
+      "rationale": "Two arrows opening upwards: the mirror of attenuation, a small action widened to act on a large system (Beer's amplifier).",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "variety",
+          "requisite-variety"
+        ],
+        "siblings": [
+          "attenuation",
+          "signal"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Beer 1979",
+          "bibkey": "beer1979heart"
+        }
+      ]
+    },
+    {
+      "id": "white-box-system",
+      "glyph": "□",
+      "codepoint": "U+25A1",
+      "unicode_name": "WHITE SQUARE",
+      "term": "white box system",
+      "definition": "A system whose internal workings are accessible to the observer, so that its behaviour can be explained by reference to its parts. By definition, emergent properties also become apparent.",
+      "rationale": "An open, light square: the inside can be seen, so behaviour can be explained from the parts. The light twin of ■.",
+      "rationale_status": "draft",
+      "family": "epistemic stances",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "black-box-system",
+          "observer"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Ashby 1956",
+          "bibkey": "ashby1956introduction"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "glyph": "◎",
+      "codepoint": "U+25CE",
+      "unicode_name": "BULLSEYE",
+      "term": "goal",
+      "definition": "The state or trajectory a system is steered toward, whether designed in by its makers or emergent from its dynamics.",
+      "rationale": "A target: the state the system is steered towards, with the solid centre as the reference a regulator compares against.",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "control-lever",
+          "signal",
+          "requisite-variety"
+        ],
+        "smaller": [
+          "homeostasis"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Rosenblueth et al. 1943",
+          "bibkey": "rosenblueth1943behavior"
+        }
+      ]
+    },
+    {
+      "id": "emergence",
+      "glyph": "△",
+      "codepoint": "U+25B3",
+      "unicode_name": "WHITE UP-POINTING TRIANGLE",
+      "term": "emergence",
+      "definition": "A property of the whole that is absent from any of its parts, arising from how the parts interact.",
+      "rationale": "Three corners and no edges, after Kanizsa's illusory triangle: the triangle is seen in the whole but drawn in none of the parts.",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "tipping-point",
+          "self-organization"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Anderson 1972",
+          "bibkey": "anderson1972more"
+        }
+      ]
+    },
+    {
+      "id": "complex-system",
+      "glyph": "⊕",
+      "codepoint": "U+2295",
+      "unicode_name": "CIRCLED PLUS",
+      "term": "complex system",
+      "definition": "A system whose macroscopic behaviour arises from the interactions of many parts and cannot be inferred by studying the parts in isolation.",
+      "rationale": "A bounded whole crossed by interacting parts: the circle closes the system, the cross marks the interactions inside it. As the root, it keeps the plainest form of the circled family.",
+      "rationale_status": "draft",
+      "family": "root",
+      "connected_to": {
+        "larger": [],
+        "siblings": [],
+        "smaller": [
+          "subsystem",
+          "boundary",
+          "observer",
+          "white-box-system",
+          "black-box-system",
+          "feedback-loop",
+          "self-organization",
+          "emergence",
+          "tipping-point",
+          "path-dependence",
+          "homeostasis",
+          "attenuation",
+          "amplification",
+          "learning",
+          "fragile",
+          "robust",
+          "antifragile",
+          "resilience",
+          "control-lever",
+          "requisite-variety",
+          "signal",
+          "goal",
+          "information",
+          "noise",
+          "variety",
+          "constraint",
+          "stock",
+          "network",
+          "centralized-control",
+          "causal",
+          "delay"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Simon 1962",
+          "bibkey": "simon1962architecture"
+        }
+      ]
+    },
+    {
+      "id": "tipping-point",
+      "glyph": "↷",
+      "codepoint": "U+21B7",
+      "unicode_name": "CLOCKWISE TOP SEMICIRCLE ARROW",
+      "term": "tipping point",
+      "definition": "A threshold beyond which a small additional perturbation flips a system into a qualitatively different and often irreversible state.",
+      "rationale": "A ball balanced on a crest, with an arrow falling down the far side: a small push tips the system into a different, often irreversible state. The unstable twin of ◡ resilience, the ball in a basin. ↷ was chosen over ↯ (lightning bolt), which read like a Sig rune.",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "feedback-loop"
+        ],
+        "siblings": [
+          "emergence",
+          "delay",
+          "fragile"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Scheffer et al. 2009",
+          "bibkey": "scheffer2009early"
+        }
+      ]
+    },
+    {
+      "id": "causal",
+      "glyph": "⇀",
+      "codepoint": "U+21C0",
+      "unicode_name": "RIGHTWARDS HARPOON WITH BARB UPWARDS",
+      "term": "causal relation",
+      "definition": "A directed influence relation between two parts of a system, where a change in one produces a change in the other.",
+      "rationale": "A single harpoon: one directed influence. It is the basic arrow that ⇌ doubles and ⇢ breaks into dashes.",
+      "rationale_status": "draft",
+      "family": "atomic relations",
+      "connected_to": {
+        "larger": [
+          "feedback-loop",
+          "complex-system"
+        ],
+        "siblings": [],
+        "smaller": [
+          "delay"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Meadows 2008",
+          "bibkey": "meadows2008thinking"
+        }
+      ]
+    },
+    {
+      "id": "delay",
+      "glyph": "⇢",
+      "codepoint": "U+21E2",
+      "unicode_name": "RIGHTWARDS DASHED ARROW",
+      "term": "delay",
+      "definition": "The gap in time between a cause and its effect, often the source of misjudgement when systems are read as if they responded instantly.",
+      "rationale": "A causal arrow broken into dashes: the influence still arrives, but time passes in the gaps.",
+      "rationale_status": "draft",
+      "family": "atomic relations",
+      "connected_to": {
+        "larger": [
+          "causal",
+          "feedback-loop",
+          "complex-system"
+        ],
+        "siblings": [
+          "noise",
+          "tipping-point"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Forrester 1971",
+          "bibkey": "forrester1971counterintuitive"
+        }
+      ]
+    },
+    {
+      "id": "fragile",
+      "glyph": "⊗",
+      "codepoint": "U+2297",
+      "unicode_name": "CIRCLED TIMES",
+      "term": "fragile",
+      "definition": "A system that breaks under volatility, errors, or stress, losing capacity rather than maintaining or gaining it.",
+      "rationale": "A thin ring that has cracked: the outline itself fails under stress, and the X marks the break. First of Taleb's triad ⊗ ⊡ ⊛.",
+      "rationale_status": "draft",
+      "family": "response stances",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "robust",
+          "antifragile",
+          "tipping-point"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Taleb 2012",
+          "bibkey": "Taleb2012"
+        }
+      ]
+    },
+    {
+      "id": "robust",
+      "glyph": "⊡",
+      "codepoint": "U+22A1",
+      "unicode_name": "SQUARED DOT OPERATOR",
+      "term": "robust",
+      "definition": "A system that resists volatility, errors, or stress without losing capacity, but also without improving.",
+      "rationale": "Heavy walls around a fixed core: stress meets a frame that holds, and the centre neither breaks nor grows. Middle of Taleb's triad.",
+      "rationale_status": "draft",
+      "family": "response stances",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "fragile",
+          "antifragile",
+          "resilience"
+        ],
+        "smaller": [
+          "homeostasis"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Taleb 2012",
+          "bibkey": "Taleb2012"
+        }
+      ]
+    },
+    {
+      "id": "antifragile",
+      "glyph": "⊛",
+      "codepoint": "U+229B",
+      "unicode_name": "CIRCLED ASTERISK OPERATOR",
+      "term": "antifragile",
+      "definition": "A system that gains from disorder, improving its capacity in response to controlled exposure to volatility, errors, or stress.",
+      "rationale": "Rays that burst through the ring: capacity grows past its own container when exposed to disorder. Last of Taleb's triad.",
+      "rationale_status": "draft",
+      "family": "response stances",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "fragile",
+          "robust"
+        ],
+        "smaller": [
+          "learning"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Taleb 2012",
+          "bibkey": "Taleb2012"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "glyph": "∡",
+      "codepoint": "U+2221",
+      "unicode_name": "MEASURED ANGLE",
+      "term": "signal / measurement",
+      "definition": "An observation extracted from a system, made informative by being read against expected variation.",
+      "rationale": "An angle with its measuring arc: a reading taken against a reference line, as a signal is read against expected variation (Shewhart).",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "control-lever",
+          "goal",
+          "information",
+          "noise",
+          "attenuation",
+          "variety"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Shannon 1948",
+          "bibkey": "shannon1948mathematical"
+        }
+      ]
+    },
+    {
+      "id": "black-box-system",
+      "glyph": "■",
+      "codepoint": "U+25A0",
+      "unicode_name": "BLACK SQUARE",
+      "term": "black box system",
+      "definition": "A system whose internal workings are not accessible to the observer, so that its behaviour can only be inferred from inputs and outputs.",
+      "rationale": "A solid square: nothing inside can be seen, only inputs and outputs. Ashby's black box.",
+      "rationale_status": "draft",
+      "family": "epistemic stances",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "white-box-system",
+          "observer"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Ashby 1956",
+          "bibkey": "ashby1956introduction"
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "glyph": "⊙",
+      "codepoint": "U+2299",
+      "unicode_name": "CIRCLED DOT OPERATOR",
+      "term": "observer",
+      "definition": "The position from which a system is distinguished, measured, and described; what counts as signal, boundary, or goal depends on who is observing and from where.",
+      "rationale": "An eye: the place from which a distinction is drawn. The circled dot also reads, in physics, as an arrow coming straight at the viewer.",
+      "rationale_status": "draft",
+      "family": "distinctions",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "signal",
+          "white-box-system",
+          "black-box-system",
+          "variety",
+          "boundary"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "von Foerster 2003",
+          "bibkey": "foerster2003cybernetics"
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "glyph": "⬚",
+      "codepoint": "U+2B1A",
+      "unicode_name": "DOTTED SQUARE",
+      "term": "boundary",
+      "definition": "The distinction that separates a system from its environment and/or another system; every system claim presupposes a choice of where the inside ends.",
+      "rationale": "Only the corners of a square: a boundary is a distinction someone draws, not a wall that is there (after Spencer-Brown's \"draw a distinction\").",
+      "rationale_status": "draft",
+      "family": "distinctions",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "observer",
+          "subsystem",
+          "network",
+          "constraint"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Spencer-Brown 1969",
+          "bibkey": "spencerbrown1969laws"
+        }
+      ]
+    },
+    {
+      "id": "information",
+      "glyph": "ⓘ",
+      "codepoint": "U+24D8",
+      "unicode_name": "CIRCLED LATIN SMALL LETTER I",
+      "term": "information",
+      "definition": "Anything that reduces the receiver's uncertainty about a system, or changes its expectation of what comes next.",
+      "rationale": "The familiar information sign, read at once by any reader; the solid disc sets it apart from the open rings of the circled family.",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "signal",
+          "noise",
+          "attenuation",
+          "variety",
+          "learning"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Shannon 1948",
+          "bibkey": "shannon1948mathematical"
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "glyph": "∿",
+      "codepoint": "U+223F",
+      "unicode_name": "SINE WAVE",
+      "term": "noise",
+      "definition": "Variation in a signal that obscures rather than informs, raising the receiver's uncertainty rather than reducing it. The “fog of war” affecting information flows adversely.",
+      "rationale": "An uneven wave: variation that does not repeat cleanly enough to carry a message.",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "information",
+          "signal",
+          "variety",
+          "delay"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Shannon 1948",
+          "bibkey": "shannon1948mathematical"
+        }
+      ]
+    },
+    {
+      "id": "homeostasis",
+      "glyph": "⇌",
+      "codepoint": "U+21CC",
+      "unicode_name": "RIGHTWARDS HARPOON OVER LEFTWARDS HARPOON",
+      "term": "homeostasis",
+      "definition": "A system's maintenance of an internal state within tolerable bounds despite external perturbations, achieved by balancing feedback.",
+      "rationale": "Two opposed causal harpoons: corrections in both directions that hold a variable between them, a balancing loop.",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "feedback-loop",
+          "goal",
+          "robust"
+        ],
+        "siblings": [
+          "stock",
+          "resilience"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Cannon 1929",
+          "bibkey": "cannon1929organization"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "glyph": "∷",
+      "codepoint": "U+2237",
+      "unicode_name": "PROPORTION",
+      "term": "decentralisation",
+      "definition": "An organisational form in which decisions, control, and influence are distributed across many nodes rather than concentrated in a single hierarchy.",
+      "rationale": "Four equal nodes and no centre: control and influence spread across many points. The opposite of ⊤.",
+      "rationale_status": "draft",
+      "family": "organisational forms",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "subsystem",
+          "learning",
+          "centralized-control"
+        ],
+        "smaller": [
+          "feedback-loop"
+        ]
+      },
+      "sources": [
+        {
+          "label": "Ostrom 1990",
+          "bibkey": "ostrom1990governing"
+        }
+      ]
+    },
+    {
+      "id": "centralized-control",
+      "glyph": "⊤",
+      "codepoint": "U+22A4",
+      "unicode_name": "DOWN TACK",
+      "term": "centralised control",
+      "definition": "A structure in which authority concentrates at a single point and propagates downward through subordinate units; the organisational opposite of decentralized governance.",
+      "rationale": "A heavy bar on a single stem: authority concentrated at the top and passed down one line. The opposite of ∷.",
+      "rationale_status": "draft",
+      "family": "organisational forms",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "network",
+          "control-lever",
+          "goal"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Beer 1972",
+          "bibkey": "beer1972brain"
+        }
+      ]
+    },
+    {
+      "id": "subsystem",
+      "glyph": "⧈",
+      "codepoint": "U+29C8",
+      "unicode_name": "SQUARED SQUARE",
+      "term": "subsystem",
+      "definition": "A part of a larger system that itself has system-like structure and behaviour, often with its own internal feedback and goals.",
+      "rationale": "A square inside a square: a part that is itself a whole, after Beer's recursive system theorem.",
+      "rationale_status": "draft",
+      "family": "structural part",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "network"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Miller 1965",
+          "bibkey": "miller1965living"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "glyph": "↝",
+      "codepoint": "U+219D",
+      "unicode_name": "RIGHTWARDS WAVE ARROW",
+      "term": "learning / adaptation",
+      "definition": "A system's modification of its own structure or behaviour in response to information about its environment, so that future performance differs from past.",
+      "rationale": "An arrow that wavers on its way: progress made by correcting course, not by going straight.",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "antifragile",
+          "feedback-loop",
+          "self-organization"
+        ],
+        "siblings": [
+          "information",
+          "network"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Ashby 1952",
+          "bibkey": "ashby1952design"
+        }
+      ]
+    },
+    {
+      "id": "self-organization",
+      "glyph": "⟡",
+      "codepoint": "U+27E1",
+      "unicode_name": "WHITE CONCAVE-SIDED DIAMOND",
+      "term": "self-organization",
+      "definition": "The arising of ordered structure from local interactions among parts, without a central designer or top-down plan.",
+      "rationale": "A shape pulled into form from its own four points: order made by local forces, with no frame imposed from outside.",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "emergence",
+          "feedback-loop"
+        ],
+        "smaller": [
+          "learning",
+          "network"
+        ]
+      },
+      "sources": [
+        {
+          "label": "von Foerster 1960",
+          "bibkey": "foerster2003selforganizing"
+        }
+      ]
+    },
+    {
+      "id": "constraint",
+      "glyph": "⊓",
+      "codepoint": "U+2293",
+      "unicode_name": "SQUARE CAP",
+      "term": "constraint",
+      "definition": "A limit that rules out some of the states a system could otherwise occupy. Variety counts the states that remain possible, and a constraint is what removes the others.",
+      "rationale": "A heavy ceiling on short walls: the limit the system cannot pass; below it, the states it can still occupy stay open.",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system",
+          "variety"
+        ],
+        "siblings": [
+          "attenuation",
+          "boundary"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Ashby 1956",
+          "bibkey": "ashby1956introduction"
+        }
+      ]
+    },
+    {
+      "id": "path-dependence",
+      "glyph": "⋔",
+      "codepoint": "U+22D4",
+      "unicode_name": "PITCHFORK",
+      "term": "path dependence / hysteresis",
+      "definition": "The dependence of a system's present state on its particular history, such that outcomes cannot be reversed simply by reversing the cause.",
+      "rationale": "A pitchfork: one stem that forks, where the tine you are already on decides where you can go next.",
+      "rationale_status": "draft",
+      "family": "structures and dynamics",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "tipping-point",
+          "delay",
+          "fragile"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Arthur 1989",
+          "bibkey": "arthur1989competing"
+        }
+      ]
+    },
+    {
+      "id": "resilience",
+      "glyph": "◡",
+      "codepoint": "U+25E1",
+      "unicode_name": "LOWER HALF CIRCLE",
+      "term": "resilience",
+      "definition": "A system's capacity to absorb disturbance and reorganize while retaining its essential function and identity, as distinct from merely resisting it.",
+      "rationale": "A ball resting in a wide basin: the width of the basin is how far the system can be pushed and still come back. After Holling, for whom resilience is the capacity to absorb change and persist, as distinct from stability, the speed of return.",
+      "rationale_status": "draft",
+      "family": "response stances",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "robust",
+          "antifragile",
+          "homeostasis"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Holling 1973",
+          "bibkey": "holling1973resilience"
+        }
+      ]
+    },
+    {
+      "id": "stock",
+      "glyph": "⬓",
+      "codepoint": "U+2B13",
+      "unicode_name": "SQUARE WITH BOTTOM HALF BLACK",
+      "term": "stock / flow",
+      "definition": "An accumulation (stock) and the rate at which it fills or drains (flow); the basic building blocks of system dynamics.",
+      "rationale": "An open tank, half full, after the bathtub of Forrester and Meadows: the level is the stock, its rise and fall is the flow.",
+      "rationale_status": "draft",
+      "family": "architectural elements",
+      "connected_to": {
+        "larger": [
+          "complex-system"
+        ],
+        "siblings": [
+          "delay",
+          "feedback-loop",
+          "homeostasis"
+        ],
+        "smaller": []
+      },
+      "sources": [
+        {
+          "label": "Meadows 2008",
+          "bibkey": "meadows2008thinking"
+        }
+      ]
+    }
+  ]
+}

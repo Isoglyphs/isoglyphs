@@ -1,0 +1,31 @@
+[project]
+name = "isoglyphs"
+version = "1.0.0"
+description = "Companion glyph font and versioned dictionary for the Isoglyphs notation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "OFL-1.1 (font), CC-BY-4.0 (dictionary data)" }
+authors = [{ name = "Boyan Angelov" }]
+dependencies = [
+    "fonttools[woff,ufo]>=4.50",
+    "pillow>=10",
+    "numpy>=1.26",
+    "scikit-image>=0.22",
+    "matplotlib>=3.8",
+    "skia-pathops>=0.9.2",
+    "ufolib2>=0.18.1",
+    "brotli>=1.2.0",
+    "markdown-it-py>=4.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "fontbakery>=0.12",
+    "pytest>=8",
+]
+media = [
+    "playwright>=1.65.3",
+]
+
+[tool.uv]
+package = false

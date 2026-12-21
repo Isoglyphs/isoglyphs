@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isoglyphs specimen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+@font-face {
+  font-family: "Isoglyphs";
+  src: url("../dist/Isoglyphs-Regular.woff2") format("woff2"),
+       url("../dist/Isoglyphs-Regular.otf") format("opentype");
+  unicode-range: U+2AEF, U+21BA, U+29C9, U+229C, U+21CA, U+21C8, U+25A1, U+25CE, U+25B3, U+2295, U+21B7, U+21C0, U+21E2, U+2297, U+22A1, U+229B, U+2221, U+25A0, U+2299, U+2B1A, U+24D8, U+223F, U+21CC, U+2237, U+22A4, U+29C8, U+219D, U+27E1, U+2293, U+22D4, U+25E1, U+2B13;
+}
+:root {
+  --paper: #fbfaf7; --ink: #1f1f1d; --muted: #6b6a65; --rule: #e4e3df;
+  --accent: #256abf; --card: #ffffff;
+  --text: "STIX Two Text", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1a1a19; --ink: #ecebe7; --muted: #a3a29c; --rule: #383835;
+    --accent: #6da7ec; --card: #222220;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1a1a19; --ink: #ecebe7; --muted: #a3a29c; --rule: #383835;
+  --accent: #6da7ec; --card: #222220;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); line-height: 1.5; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
+h1 { font-size: 2.2rem; font-weight: 500; margin: 0 0 4px; }
+h2 { font-size: 1.3rem; font-weight: 600; margin: 48px 0 12px; border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.iso { font-family: "Isoglyphs", var(--text); }
+.fb, .fb48, .fb12 { font-family: var(--text); }
+.para { max-width: 68ch; }
+.para p { margin: 0 0 6px; }
+.para .at12 { font-size: 12px; }
+.para .at16 { font-size: 16px; }
+.label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.card { display: flex; gap: 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; }
+.big { font-size: 72px; line-height: 1; width: 92px; flex: none; text-align: center; padding-top: 6px; }
+.meta p { margin: 4px 0; font-size: 0.88rem; }
+.code { color: var(--muted); font-size: 0.78rem !important; }
+.fallback .fb { font-size: 1.4rem; vertical-align: -2px; }
+.inline { color: var(--muted); margin-left: 10px; font-size: 12px; }
+.inline .iso { color: var(--ink); }
+.def { color: var(--ink); }
+.rationale { color: var(--muted); font-style: italic; }
+.tag { font-style: normal; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+       border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; margin-right: 4px; }
+.group { margin-bottom: 32px; }
+.grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.cell { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 4px; text-align: center; }
+.g48, .fb48 { font-size: 48px; line-height: 1.15; }
+.g12, .fb12 { font-size: 12px; line-height: 1.6; }
+.fb48 { border-top: 1px dashed var(--rule); margin-top: 6px; padding-top: 4px; color: var(--muted); }
+.fb12 { color: var(--muted); }
+.lbl { font-size: 0.72rem; color: var(--muted); margin-top: 6px; line-height: 1.2; }
+.note { color: var(--muted); font-size: 0.85rem; margin: 10px 0 2px; }
+.stats { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+.legend-key { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 720px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .big { font-size: 56px; width: 70px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Isoglyphs</h1>
+  <p class="sub">Glyph specimen · dictionary 1.0.0 · built 2026-12-21 ·
+    set beside STIX Two Text. Draft for review: shapes and rationales are not final.</p>
+
+  <h2>In running text</h2>
+  <div class="para">
+    <div class="label">Isoglyphs, 12 px</div>
+    <p class="at12">For projects such as GERD it was important to have information (<span class="iso" role="img" aria-label="information">ⓘ</span>) sharing on the highest level between the main governments in the region. It gave opportunities to concerned partners to have control (<span class="iso" role="img" aria-label="control lever">⫯</span>) on development. The three states sat in a relationship where each could only read the others&#x27; intentions from the outside (<span class="iso" role="img" aria-label="black box system">■</span>), never from within. When that sharing worked, the arrangement held together and corrected its own small errors over time (<span class="iso" role="img" aria-label="homeostasis">⇌</span>). Due to the situation in Sudan, the project started to be under risk (<span class="iso" role="img" aria-label="fragile">⊗</span>), and delays (<span class="iso" role="img" aria-label="delay">⇢</span>) occurred. It was difficult for external observers to understand all the nuances involved (<span class="iso" role="img" aria-label="black box system">■</span>), and the democratic system is influenced by (<span class="iso" role="img" aria-label="causal relation">⇀</span>) the economic current situation. A missed signal in one season no longer fixed itself; it accumulated into the next (<span class="iso" role="img" aria-label="path dependence / hysteresis">⋔</span>). What had looked like a stable agreement turned out to depend entirely on the flow of information between the parties (<span class="iso" role="img" aria-label="information">ⓘ</span>).</p>
+    <div class="label">Unicode fallback only, 12 px</div>
+    <p class="at12">For projects such as GERD it was important to have information (ⓘ) sharing on the highest level between the main governments in the region. It gave opportunities to concerned partners to have control (⫯) on development. The three states sat in a relationship where each could only read the others&#x27; intentions from the outside (■), never from within. When that sharing worked, the arrangement held together and corrected its own small errors over time (⇌). Due to the situation in Sudan, the project started to be under risk (⊗), and delays (⇢) occurred. It was difficult for external observers to understand all the nuances involved (■), and the democratic system is influenced by (⇀) the economic current situation. A missed signal in one season no longer fixed itself; it accumulated into the next (⋔). What had looked like a stable agreement turned out to depend entirely on the flow of information between the parties (ⓘ).</p>
+    <div class="label">Isoglyphs, 16 px</div>
+    <p class="at16">For projects such as GERD it was important to have information (<span class="iso" role="img" aria-label="information">ⓘ</span>) sharing on the highest level between the main governments in the region. It gave opportunities to concerned partners to have control (<span class="iso" role="img" aria-label="control lever">⫯</span>) on development. The three states sat in a relationship where each could only read the others&#x27; intentions from the outside (<span class="iso" role="img" aria-label="black box system">■</span>), never from within. When that sharing worked, the arrangement held together and corrected its own small errors over time (<span class="iso" role="img" aria-label="homeostasis">⇌</span>). Due to the situation in Sudan, the project started to be under risk (<span class="iso" role="img" aria-label="fragile">⊗</span>), and delays (<span class="iso" role="img" aria-label="delay">⇢</span>) occurred. It was difficult for external observers to understand all the nuances involved (<span class="iso" role="img" aria-label="black box system">■</span>), and the democratic system is influenced by (<span class="iso" role="img" aria-label="causal relation">⇀</span>) the economic current situation. A missed signal in one season no longer fixed itself; it accumulated into the next (<span class="iso" role="img" aria-label="path dependence / hysteresis">⋔</span>). What had looked like a stable agreement turned out to depend entirely on the flow of information between the parties (<span class="iso" role="img" aria-label="information">ⓘ</span>).</p>
+  </div>
+
+  <h2>Confusable groups</h2>
+  <p class="legend-key">Each cell, top to bottom: Isoglyphs at 48 px and 12 px, then the system fallback at 48 px and 12 px.</p>
+  
+    <section class="group">
+      <h3>Circled</h3>
+      <div class="grid">
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="complex system">⊕</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="complex system">⊕</span></div>
+          <div class="fb48">⊕</div>
+          <div class="fb12">⊕</div>
+          <div class="lbl">complex system</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="fragile">⊗</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="fragile">⊗</span></div>
+          <div class="fb48">⊗</div>
+          <div class="fb12">⊗</div>
+          <div class="lbl">fragile</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="antifragile">⊛</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="antifragile">⊛</span></div>
+          <div class="fb48">⊛</div>
+          <div class="fb12">⊛</div>
+          <div class="lbl">antifragile</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="observer">⊙</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="observer">⊙</span></div>
+          <div class="fb48">⊙</div>
+          <div class="fb12">⊙</div>
+          <div class="lbl">observer</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="requisite variety">⊜</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="requisite variety">⊜</span></div>
+          <div class="fb48">⊜</div>
+          <div class="fb12">⊜</div>
+          <div class="lbl">requisite variety</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="goal">◎</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="goal">◎</span></div>
+          <div class="fb48">◎</div>
+          <div class="fb12">◎</div>
+          <div class="lbl">goal</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="information">ⓘ</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="information">ⓘ</span></div>
+          <div class="fb48">ⓘ</div>
+          <div class="fb12">ⓘ</div>
+          <div class="lbl">information</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="control lever">⫯</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="control lever">⫯</span></div>
+          <div class="fb48">⫯</div>
+          <div class="fb12">⫯</div>
+          <div class="lbl">control lever</div>
+        </div></div>
+      <p class="note">Most similar pair at 12 px (IoU, 1 = identical):</p>
+      <ul class='stats'><li><b>DejaVuSans</b>: 0.85 (⊛ / ⊙)</li><li><b>Isoglyphs-Regular</b>: 0.63 (⊕ / ◎)</li><li><b>NotoSansMath-Regular</b>: 0.93 (⊛ / ⊜)</li><li><b>STIXTwoMath-Regular</b>: 0.68 (⊛ / ⊙)</li></ul>
+    </section>
+    <section class="group">
+      <h3>Squared</h3>
+      <div class="grid">
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="white box system">□</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="white box system">□</span></div>
+          <div class="fb48">□</div>
+          <div class="fb12">□</div>
+          <div class="lbl">white box system</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="black box system">■</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="black box system">■</span></div>
+          <div class="fb48">■</div>
+          <div class="fb12">■</div>
+          <div class="lbl">black box system</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="robust">⊡</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="robust">⊡</span></div>
+          <div class="fb48">⊡</div>
+          <div class="fb12">⊡</div>
+          <div class="lbl">robust</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="stock / flow">⬓</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="stock / flow">⬓</span></div>
+          <div class="fb48">⬓</div>
+          <div class="fb12">⬓</div>
+          <div class="lbl">stock</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="subsystem">⧈</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="subsystem">⧈</span></div>
+          <div class="fb48">⧈</div>
+          <div class="fb12">⧈</div>
+          <div class="lbl">subsystem</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="variety">⧉</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="variety">⧉</span></div>
+          <div class="fb48">⧉</div>
+          <div class="fb12">⧉</div>
+          <div class="lbl">variety</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="boundary">⬚</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="boundary">⬚</span></div>
+          <div class="fb48">⬚</div>
+          <div class="fb12">⬚</div>
+          <div class="lbl">boundary</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="constraint">⊓</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="constraint">⊓</span></div>
+          <div class="fb48">⊓</div>
+          <div class="fb12">⊓</div>
+          <div class="lbl">constraint</div>
+        </div></div>
+      <p class="note">Most similar pair at 12 px (IoU, 1 = identical):</p>
+      <ul class='stats'><li><b>DejaVuSans</b>: 0.60 (■ / ⬓)</li><li><b>Isoglyphs-Regular</b>: 0.67 (□ / ⊡)</li><li><b>NotoSansMath-Regular</b>: 0.64 (⊡ / ⧈)</li><li><b>STIXTwoMath-Regular</b>: 0.97 (□ / ⊡)</li></ul>
+    </section>
+    <section class="group">
+      <h3>Arrows</h3>
+      <div class="grid">
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="causal relation">⇀</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="causal relation">⇀</span></div>
+          <div class="fb48">⇀</div>
+          <div class="fb12">⇀</div>
+          <div class="lbl">causal relation</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="delay">⇢</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="delay">⇢</span></div>
+          <div class="fb48">⇢</div>
+          <div class="fb12">⇢</div>
+          <div class="lbl">delay</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="learning / adaptation">↝</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="learning / adaptation">↝</span></div>
+          <div class="fb48">↝</div>
+          <div class="fb12">↝</div>
+          <div class="lbl">learning</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="attenuation">⇊</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="attenuation">⇊</span></div>
+          <div class="fb48">⇊</div>
+          <div class="fb12">⇊</div>
+          <div class="lbl">attenuation</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="amplification">⇈</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="amplification">⇈</span></div>
+          <div class="fb48">⇈</div>
+          <div class="fb12">⇈</div>
+          <div class="lbl">amplification</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="homeostasis">⇌</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="homeostasis">⇌</span></div>
+          <div class="fb48">⇌</div>
+          <div class="fb12">⇌</div>
+          <div class="lbl">homeostasis</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="feedback loop">↺</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="feedback loop">↺</span></div>
+          <div class="fb48">↺</div>
+          <div class="fb12">↺</div>
+          <div class="lbl">feedback loop</div>
+        </div>
+        <div class="cell">
+          <div class="g48"><span class="iso" role="img" aria-label="tipping point">↷</span></div>
+          <div class="g12"><span class="iso" role="img" aria-label="tipping point">↷</span></div>
+          <div class="fb48">↷</div>
+          <div class="fb12">↷</div>
+          <div class="lbl">tipping point</div>
+        </div></div>
+      <p class="note">Most similar pair at 12 px (IoU, 1 = identical):</p>
+      <ul class='stats'><li><b>DejaVuSans</b>: 0.67 (⇀ / ⇢)</li><li><b>Isoglyphs-Regular</b>: 0.55 (⇊ / ⇈)</li><li><b>NotoSansMath-Regular</b>: 0.64 (⇀ / ⇢)</li><li><b>STIXTwoMath-Regular</b>: 0.77 (⇊ / ⇈)</li></ul>
+    </section>
+
+  <h2>All glyphs</h2>
+  <div class="cards">
+    <article class="card" id="complex-system">
+      <div class="big"><span class="iso" role="img" aria-label="complex system">⊕</span></div>
+      <div class="meta">
+        <h3>complex system</h3>
+        <p class="code">U+2295 · circled plus</p>
+        <p class="fallback">Fallback <span class="fb">⊕</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="complex system">⊕</span> b</span></p>
+        <p class="def">A system whose macroscopic behaviour arises from the interactions of many parts and cannot be inferred by studying the parts in isolation.</p>
+        <p class="rationale"><span class="tag">draft</span> A bounded whole crossed by interacting parts: the circle closes the system, the cross marks the interactions inside it. As the root, it keeps the plainest form of the circled family.</p>
+      </div>
+    </article>
+    <article class="card" id="fragile">
+      <div class="big"><span class="iso" role="img" aria-label="fragile">⊗</span></div>
+      <div class="meta">
+        <h3>fragile</h3>
+        <p class="code">U+2297 · circled times</p>
+        <p class="fallback">Fallback <span class="fb">⊗</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="fragile">⊗</span> b</span></p>
+        <p class="def">A system that breaks under volatility, errors, or stress, losing capacity rather than maintaining or gaining it.</p>
+        <p class="rationale"><span class="tag">draft</span> A thin ring that has cracked: the outline itself fails under stress, and the X marks the break. First of Taleb&#x27;s triad ⊗ ⊡ ⊛.</p>
+      </div>
+    </article>
+    <article class="card" id="antifragile">
+      <div class="big"><span class="iso" role="img" aria-label="antifragile">⊛</span></div>
+      <div class="meta">
+        <h3>antifragile</h3>
+        <p class="code">U+229B · circled asterisk operator</p>
+        <p class="fallback">Fallback <span class="fb">⊛</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="antifragile">⊛</span> b</span></p>
+        <p class="def">A system that gains from disorder, improving its capacity in response to controlled exposure to volatility, errors, or stress.</p>
+        <p class="rationale"><span class="tag">draft</span> Rays that burst through the ring: capacity grows past its own container when exposed to disorder. Last of Taleb&#x27;s triad.</p>
+      </div>
+    </article>
+    <article class="card" id="observer">
+      <div class="big"><span class="iso" role="img" aria-label="observer">⊙</span></div>
+      <div class="meta">
+        <h3>observer</h3>
+        <p class="code">U+2299 · circled dot operator</p>
+        <p class="fallback">Fallback <span class="fb">⊙</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="observer">⊙</span> b</span></p>
+        <p class="def">The position from which a system is distinguished, measured, and described; what counts as signal, boundary, or goal depends on who is observing and from where.</p>
+        <p class="rationale"><span class="tag">draft</span> An eye: the place from which a distinction is drawn. The circled dot also reads, in physics, as an arrow coming straight at the viewer.</p>
+      </div>
+    </article>
+    <article class="card" id="requisite-variety">
+      <div class="big"><span class="iso" role="img" aria-label="requisite variety">⊜</span></div>
+      <div class="meta">
+        <h3>requisite variety</h3>
+        <p class="code">U+229C · circled equals</p>
+        <p class="fallback">Fallback <span class="fb">⊜</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="requisite variety">⊜</span> b</span></p>
+        <p class="def">The match between the variety of a regulator and the variety of the disturbances it has to handle. By Ashby&#x27;s law, a regulator without this match cannot keep the system within bounds.</p>
+        <p class="rationale"><span class="tag">draft</span> Two equal bars held inside a ring: the regulator&#x27;s variety must equal the variety it faces. Ashby&#x27;s law: only variety absorbs variety.</p>
+      </div>
+    </article>
+    <article class="card" id="goal">
+      <div class="big"><span class="iso" role="img" aria-label="goal">◎</span></div>
+      <div class="meta">
+        <h3>goal</h3>
+        <p class="code">U+25CE · bullseye</p>
+        <p class="fallback">Fallback <span class="fb">◎</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="goal">◎</span> b</span></p>
+        <p class="def">The state or trajectory a system is steered toward, whether designed in by its makers or emergent from its dynamics.</p>
+        <p class="rationale"><span class="tag">draft</span> A target: the state the system is steered towards, with the solid centre as the reference a regulator compares against.</p>
+      </div>
+    </article>
+    <article class="card" id="information">
+      <div class="big"><span class="iso" role="img" aria-label="information">ⓘ</span></div>
+      <div class="meta">
+        <h3>information</h3>
+        <p class="code">U+24D8 · circled latin small letter i</p>
+        <p class="fallback">Fallback <span class="fb">ⓘ</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="information">ⓘ</span> b</span></p>
+        <p class="def">Anything that reduces the receiver&#x27;s uncertainty about a system, or changes its expectation of what comes next.</p>
+        <p class="rationale"><span class="tag">draft</span> The familiar information sign, read at once by any reader; the solid disc sets it apart from the open rings of the circled family.</p>
+      </div>
+    </article>
+    <article class="card" id="control-lever">
+      <div class="big"><span class="iso" role="img" aria-label="control lever">⫯</span></div>
+      <div class="meta">
+        <h3>control lever</h3>
+        <p class="code">U+2AEF · vertical line with circle above</p>
+        <p class="fallback">Fallback <span class="fb">⫯</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="control lever">⫯</span> b</span></p>
+        <p class="def">A point in a system where deliberate intervention can shift its behaviour, with effects ranging from cosmetic to transformational depending on where the lever sits.</p>
+        <p class="rationale"><span class="tag">draft</span> A lever with a knob, standing on a base: a point where a small deliberate push can move the whole system (Meadows&#x27;s leverage points).</p>
+      </div>
+    </article>
+    <article class="card" id="white-box-system">
+      <div class="big"><span class="iso" role="img" aria-label="white box system">□</span></div>
+      <div class="meta">
+        <h3>white box system</h3>
+        <p class="code">U+25A1 · white square</p>
+        <p class="fallback">Fallback <span class="fb">□</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="white box system">□</span> b</span></p>
+        <p class="def">A system whose internal workings are accessible to the observer, so that its behaviour can be explained by reference to its parts. By definition, emergent properties also become apparent.</p>
+        <p class="rationale"><span class="tag">draft</span> An open, light square: the inside can be seen, so behaviour can be explained from the parts. The light twin of ■.</p>
+      </div>
+    </article>
+    <article class="card" id="black-box-system">
+      <div class="big"><span class="iso" role="img" aria-label="black box system">■</span></div>
+      <div class="meta">
+        <h3>black box system</h3>
+        <p class="code">U+25A0 · black square</p>
+        <p class="fallback">Fallback <span class="fb">■</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="black box system">■</span> b</span></p>
+        <p class="def">A system whose internal workings are not accessible to the observer, so that its behaviour can only be inferred from inputs and outputs.</p>
+        <p class="rationale"><span class="tag">draft</span> A solid square: nothing inside can be seen, only inputs and outputs. Ashby&#x27;s black box.</p>
+      </div>
+    </article>
+    <article class="card" id="robust">
+      <div class="big"><span class="iso" role="img" aria-label="robust">⊡</span></div>
+      <div class="meta">
+        <h3>robust</h3>
+        <p class="code">U+22A1 · squared dot operator</p>
+        <p class="fallback">Fallback <span class="fb">⊡</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="robust">⊡</span> b</span></p>
+        <p class="def">A system that resists volatility, errors, or stress without losing capacity, but also without improving.</p>
+        <p class="rationale"><span class="tag">draft</span> Heavy walls around a fixed core: stress meets a frame that holds, and the centre neither breaks nor grows. Middle of Taleb&#x27;s triad.</p>
+      </div>
+    </article>
+    <article class="card" id="stock">
+      <div class="big"><span class="iso" role="img" aria-label="stock / flow">⬓</span></div>
+      <div class="meta">
+        <h3>stock / flow</h3>
+        <p class="code">U+2B13 · square with bottom half black</p>
+        <p class="fallback">Fallback <span class="fb">⬓</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="stock / flow">⬓</span> b</span></p>
+        <p class="def">An accumulation (stock) and the rate at which it fills or drains (flow); the basic building blocks of system dynamics.</p>
+        <p class="rationale"><span class="tag">draft</span> An open tank, half full, after the bathtub of Forrester and Meadows: the level is the stock, its rise and fall is the flow.</p>
+      </div>
+    </article>
+    <article class="card" id="subsystem">
+      <div class="big"><span class="iso" role="img" aria-label="subsystem">⧈</span></div>
+      <div class="meta">
+        <h3>subsystem</h3>
+        <p class="code">U+29C8 · squared square</p>
+        <p class="fallback">Fallback <span class="fb">⧈</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="subsystem">⧈</span> b</span></p>
+        <p class="def">A part of a larger system that itself has system-like structure and behaviour, often with its own internal feedback and goals.</p>
+        <p class="rationale"><span class="tag">draft</span> A square inside a square: a part that is itself a whole, after Beer&#x27;s recursive system theorem.</p>
+      </div>
+    </article>
+    <article class="card" id="variety">
+      <div class="big"><span class="iso" role="img" aria-label="variety">⧉</span></div>
+      <div class="meta">
+        <h3>variety</h3>
+        <p class="code">U+29C9 · two joined squares</p>
+        <p class="fallback">Fallback <span class="fb">⧉</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="variety">⧉</span> b</span></p>
+        <p class="def">The number of distinguishable states a system can occupy; the measure of how much a regulator must match to control it.</p>
+        <p class="rationale"><span class="tag">draft</span> Two overlapping squares: more than one distinguishable state at once, the quantity a regulator has to match.</p>
+      </div>
+    </article>
+    <article class="card" id="boundary">
+      <div class="big"><span class="iso" role="img" aria-label="boundary">⬚</span></div>
+      <div class="meta">
+        <h3>boundary</h3>
+        <p class="code">U+2B1A · dotted square</p>
+        <p class="fallback">Fallback <span class="fb">⬚</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="boundary">⬚</span> b</span></p>
+        <p class="def">The distinction that separates a system from its environment and/or another system; every system claim presupposes a choice of where the inside ends.</p>
+        <p class="rationale"><span class="tag">draft</span> Only the corners of a square: a boundary is a distinction someone draws, not a wall that is there (after Spencer-Brown&#x27;s &quot;draw a distinction&quot;).</p>
+      </div>
+    </article>
+    <article class="card" id="constraint">
+      <div class="big"><span class="iso" role="img" aria-label="constraint">⊓</span></div>
+      <div class="meta">
+        <h3>constraint</h3>
+        <p class="code">U+2293 · square cap</p>
+        <p class="fallback">Fallback <span class="fb">⊓</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="constraint">⊓</span> b</span></p>
+        <p class="def">A limit that rules out some of the states a system could otherwise occupy. Variety counts the states that remain possible, and a constraint is what removes the others.</p>
+        <p class="rationale"><span class="tag">draft</span> A heavy ceiling on short walls: the limit the system cannot pass; below it, the states it can still occupy stay open.</p>
+      </div>
+    </article>
+    <article class="card" id="causal">
+      <div class="big"><span class="iso" role="img" aria-label="causal relation">⇀</span></div>
+      <div class="meta">
+        <h3>causal relation</h3>
+        <p class="code">U+21C0 · rightwards harpoon with barb upwards</p>
+        <p class="fallback">Fallback <span class="fb">⇀</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="causal relation">⇀</span> b</span></p>
+        <p class="def">A directed influence relation between two parts of a system, where a change in one produces a change in the other.</p>
+        <p class="rationale"><span class="tag">draft</span> A single harpoon: one directed influence. It is the basic arrow that ⇌ doubles and ⇢ breaks into dashes.</p>
+      </div>
+    </article>
+    <article class="card" id="delay">
+      <div class="big"><span class="iso" role="img" aria-label="delay">⇢</span></div>
+      <div class="meta">
+        <h3>delay</h3>
+        <p class="code">U+21E2 · rightwards dashed arrow</p>
+        <p class="fallback">Fallback <span class="fb">⇢</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="delay">⇢</span> b</span></p>
+        <p class="def">The gap in time between a cause and its effect, often the source of misjudgement when systems are read as if they responded instantly.</p>
+        <p class="rationale"><span class="tag">draft</span> A causal arrow broken into dashes: the influence still arrives, but time passes in the gaps.</p>
+      </div>
+    </article>
+    <article class="card" id="learning">
+      <div class="big"><span class="iso" role="img" aria-label="learning / adaptation">↝</span></div>
+      <div class="meta">
+        <h3>learning / adaptation</h3>
+        <p class="code">U+219D · rightwards wave arrow</p>
+        <p class="fallback">Fallback <span class="fb">↝</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="learning / adaptation">↝</span> b</span></p>
+        <p class="def">A system&#x27;s modification of its own structure or behaviour in response to information about its environment, so that future performance differs from past.</p>
+        <p class="rationale"><span class="tag">draft</span> An arrow that wavers on its way: progress made by correcting course, not by going straight.</p>
+      </div>
+    </article>
+    <article class="card" id="attenuation">
+      <div class="big"><span class="iso" role="img" aria-label="attenuation">⇊</span></div>
+      <div class="meta">
+        <h3>attenuation</h3>
+        <p class="code">U+21CA · downwards paired arrows</p>
+        <p class="fallback">Fallback <span class="fb">⇊</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="attenuation">⇊</span> b</span></p>
+        <p class="def">The reduction of variety in a signal or system before it interacts with another, so that the receiver can absorb what arrives. This is the saving mechanism when dealing with complexity.</p>
+        <p class="rationale"><span class="tag">draft</span> Two arrows narrowing downwards: variety reduced before it reaches the receiver (Beer&#x27;s attenuator).</p>
+      </div>
+    </article>
+    <article class="card" id="amplification">
+      <div class="big"><span class="iso" role="img" aria-label="amplification">⇈</span></div>
+      <div class="meta">
+        <h3>amplification</h3>
+        <p class="code">U+21C8 · upwards paired arrows</p>
+        <p class="fallback">Fallback <span class="fb">⇈</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="amplification">⇈</span> b</span></p>
+        <p class="def">The increase of variety or signal so that a small regulating action can act on a large system; the inverse of attenuation. This is like a lever used on a tipping point.</p>
+        <p class="rationale"><span class="tag">draft</span> Two arrows opening upwards: the mirror of attenuation, a small action widened to act on a large system (Beer&#x27;s amplifier).</p>
+      </div>
+    </article>
+    <article class="card" id="homeostasis">
+      <div class="big"><span class="iso" role="img" aria-label="homeostasis">⇌</span></div>
+      <div class="meta">
+        <h3>homeostasis</h3>
+        <p class="code">U+21CC · rightwards harpoon over leftwards harpoon</p>
+        <p class="fallback">Fallback <span class="fb">⇌</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="homeostasis">⇌</span> b</span></p>
+        <p class="def">A system&#x27;s maintenance of an internal state within tolerable bounds despite external perturbations, achieved by balancing feedback.</p>
+        <p class="rationale"><span class="tag">draft</span> Two opposed causal harpoons: corrections in both directions that hold a variable between them, a balancing loop.</p>
+      </div>
+    </article>
+    <article class="card" id="feedback-loop">
+      <div class="big"><span class="iso" role="img" aria-label="feedback loop">↺</span></div>
+      <div class="meta">
+        <h3>feedback loop</h3>
+        <p class="code">U+21BA · anticlockwise open circle arrow</p>
+        <p class="fallback">Fallback <span class="fb">↺</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="feedback loop">↺</span> b</span></p>
+        <p class="def">A circular causal arrangement in which a system&#x27;s output is routed back as one of its inputs; reinforcing loops amplify trends, balancing loops counteract them.</p>
+        <p class="rationale"><span class="tag">draft</span> An arrow that comes back round to where it started: output routed back as input.</p>
+      </div>
+    </article>
+    <article class="card" id="tipping-point">
+      <div class="big"><span class="iso" role="img" aria-label="tipping point">↷</span></div>
+      <div class="meta">
+        <h3>tipping point</h3>
+        <p class="code">U+21B7 · clockwise top semicircle arrow</p>
+        <p class="fallback">Fallback <span class="fb">↷</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="tipping point">↷</span> b</span></p>
+        <p class="def">A threshold beyond which a small additional perturbation flips a system into a qualitatively different and often irreversible state.</p>
+        <p class="rationale"><span class="tag">draft</span> A ball balanced on a crest, with an arrow falling down the far side: a small push tips the system into a different, often irreversible state. The unstable twin of ◡ resilience, the ball in a basin. ↷ was chosen over ↯ (lightning bolt), which read like a Sig rune.</p>
+      </div>
+    </article>
+    <article class="card" id="centralized-control">
+      <div class="big"><span class="iso" role="img" aria-label="centralised control">⊤</span></div>
+      <div class="meta">
+        <h3>centralised control</h3>
+        <p class="code">U+22A4 · down tack</p>
+        <p class="fallback">Fallback <span class="fb">⊤</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="centralised control">⊤</span> b</span></p>
+        <p class="def">A structure in which authority concentrates at a single point and propagates downward through subordinate units; the organisational opposite of decentralized governance.</p>
+        <p class="rationale"><span class="tag">draft</span> A heavy bar on a single stem: authority concentrated at the top and passed down one line. The opposite of ∷.</p>
+      </div>
+    </article>
+    <article class="card" id="network">
+      <div class="big"><span class="iso" role="img" aria-label="decentralisation">∷</span></div>
+      <div class="meta">
+        <h3>decentralisation</h3>
+        <p class="code">U+2237 · proportion</p>
+        <p class="fallback">Fallback <span class="fb">∷</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="decentralisation">∷</span> b</span></p>
+        <p class="def">An organisational form in which decisions, control, and influence are distributed across many nodes rather than concentrated in a single hierarchy.</p>
+        <p class="rationale"><span class="tag">draft</span> Four equal nodes and no centre: control and influence spread across many points. The opposite of ⊤.</p>
+      </div>
+    </article>
+    <article class="card" id="emergence">
+      <div class="big"><span class="iso" role="img" aria-label="emergence">△</span></div>
+      <div class="meta">
+        <h3>emergence</h3>
+        <p class="code">U+25B3 · white up-pointing triangle</p>
+        <p class="fallback">Fallback <span class="fb">△</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="emergence">△</span> b</span></p>
+        <p class="def">A property of the whole that is absent from any of its parts, arising from how the parts interact.</p>
+        <p class="rationale"><span class="tag">draft</span> Three corners and no edges, after Kanizsa&#x27;s illusory triangle: the triangle is seen in the whole but drawn in none of the parts.</p>
+      </div>
+    </article>
+    <article class="card" id="noise">
+      <div class="big"><span class="iso" role="img" aria-label="noise">∿</span></div>
+      <div class="meta">
+        <h3>noise</h3>
+        <p class="code">U+223F · sine wave</p>
+        <p class="fallback">Fallback <span class="fb">∿</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="noise">∿</span> b</span></p>
+        <p class="def">Variation in a signal that obscures rather than informs, raising the receiver&#x27;s uncertainty rather than reducing it. The “fog of war” affecting information flows adversely.</p>
+        <p class="rationale"><span class="tag">draft</span> An uneven wave: variation that does not repeat cleanly enough to carry a message.</p>
+      </div>
+    </article>
+    <article class="card" id="path-dependence">
+      <div class="big"><span class="iso" role="img" aria-label="path dependence / hysteresis">⋔</span></div>
+      <div class="meta">
+        <h3>path dependence / hysteresis</h3>
+        <p class="code">U+22D4 · pitchfork</p>
+        <p class="fallback">Fallback <span class="fb">⋔</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="path dependence / hysteresis">⋔</span> b</span></p>
+        <p class="def">The dependence of a system&#x27;s present state on its particular history, such that outcomes cannot be reversed simply by reversing the cause.</p>
+        <p class="rationale"><span class="tag">draft</span> A pitchfork: one stem that forks, where the tine you are already on decides where you can go next.</p>
+      </div>
+    </article>
+    <article class="card" id="resilience">
+      <div class="big"><span class="iso" role="img" aria-label="resilience">◡</span></div>
+      <div class="meta">
+        <h3>resilience</h3>
+        <p class="code">U+25E1 · lower half circle</p>
+        <p class="fallback">Fallback <span class="fb">◡</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="resilience">◡</span> b</span></p>
+        <p class="def">A system&#x27;s capacity to absorb disturbance and reorganize while retaining its essential function and identity, as distinct from merely resisting it.</p>
+        <p class="rationale"><span class="tag">draft</span> A ball resting in a wide basin: the width of the basin is how far the system can be pushed and still come back. After Holling, for whom resilience is the capacity to absorb change and persist, as distinct from stability, the speed of return.</p>
+      </div>
+    </article>
+    <article class="card" id="self-organization">
+      <div class="big"><span class="iso" role="img" aria-label="self-organization">⟡</span></div>
+      <div class="meta">
+        <h3>self-organization</h3>
+        <p class="code">U+27E1 · white concave-sided diamond</p>
+        <p class="fallback">Fallback <span class="fb">⟡</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="self-organization">⟡</span> b</span></p>
+        <p class="def">The arising of ordered structure from local interactions among parts, without a central designer or top-down plan.</p>
+        <p class="rationale"><span class="tag">draft</span> A shape pulled into form from its own four points: order made by local forces, with no frame imposed from outside.</p>
+      </div>
+    </article>
+    <article class="card" id="signal">
+      <div class="big"><span class="iso" role="img" aria-label="signal / measurement">∡</span></div>
+      <div class="meta">
+        <h3>signal / measurement</h3>
+        <p class="code">U+2221 · measured angle</p>
+        <p class="fallback">Fallback <span class="fb">∡</span>
+          <span class="inline">at 12 px: a <span class="iso" role="img" aria-label="signal / measurement">∡</span> b</span></p>
+        <p class="def">An observation extracted from a system, made informative by being read against expected variation.</p>
+        <p class="rationale"><span class="tag">draft</span> An angle with its measuring arc: a reading taken against a reference line, as a signal is read against expected variation (Shewhart).</p>
+      </div>
+    </article></div>
+</main>
+</body>
+</html>

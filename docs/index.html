@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isoglyphs explorer</title>
+<meta name="description" content="Explore the Isoglyphs dictionary: 32 glyphs for cybernetic and complex-systems structures, how they connect, and the works that define them.">
+<style>
+@font-face { font-family: "Isoglyphs"; src: url("fonts/Isoglyphs-Regular.woff2") format("woff2"); font-display: swap; }
+:root {
+  --ink: #000; --muted: #555; --line: #ccc; --paper: #fff; --region: #f4f4f4; --accent: #0645ad; --panel: #fff;
+  --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --glyph: "Isoglyphs", "STIX Two Math", "Cambria Math", "Apple Symbols", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); }
+a { color: var(--accent); }
+.g { font-family: var(--glyph); }
+button { font: inherit; font-size: .9rem; color: inherit; background: #fff; border: 1px solid var(--line); padding: .1rem .5rem; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: baseline; padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
+header h1 { font-size: 1.25rem; margin: 0; }
+header h1 .g { margin-right: .3rem; }
+header p { margin: 0; color: var(--muted); }
+footer { padding: 1rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+nav.tabs { display: flex; gap: .25rem; margin-left: auto; }
+nav.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .6rem 1rem; }
+.toolbar input[type=search] { font: inherit; padding: .2rem .4rem; border: 1px solid var(--line); min-width: 16rem; max-width: 100%; }
+.toolbar label { color: var(--muted); font-size: .9rem; cursor: pointer; }
+.families { display: flex; flex-wrap: wrap; gap: .3rem; }
+.families button { font-size: .8rem; }
+.families button.off { opacity: .35; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; min-height: calc(100vh - 8rem); }
+@media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+#view { position: relative; padding: .5rem 1rem 1rem; }
+svg { width: 100%; height: auto; display: block; }
+.heading { font-size: .36px; font-weight: 600; text-anchor: middle; }
+.node { cursor: pointer; }
+.node .hit { fill: transparent; stroke: none; }
+.node.root .hit { fill: #f6f6f6; stroke: #333; stroke-width: .035; }
+.node .glyph { font-family: var(--glyph); font-size: .7px; text-anchor: middle; dominant-baseline: central; }
+.node .term { font-size: .28px; text-anchor: middle; }
+.node .src { font-size: .23px; text-anchor: middle; fill: var(--muted); }
+.node .rootlbl { font-size: .25px; font-weight: 600; text-anchor: middle; }
+.node .note { font-size: .24px; text-anchor: middle; }
+.node:hover .hit, .node:focus .hit { fill: #f4f4f4; }
+.node:focus { outline: none; }
+.node:focus-visible .hit { stroke: var(--accent); stroke-width: .04; }
+.node.selected .hit { fill: #eef3fb; stroke: var(--accent); stroke-width: .05; }
+.dim { opacity: .14; }
+.hide-src .src { display: none; }
+aside { border-left: 1px solid var(--line); padding: 1rem; overflow-y: auto; max-height: calc(100vh - 8rem); position: sticky; top: 0; }
+@media (max-width: 960px) { aside { border-left: 0; border-top: 1px solid var(--line); max-height: none; position: static; } }
+aside .big { font-family: var(--glyph); font-size: 4rem; line-height: 1; }
+aside h2 { margin: .3rem 0 0; font-size: 1.4rem; }
+aside .meta { color: var(--muted); font-size: .9rem; }
+aside h3 { font-size: .9rem; margin: 1.1rem 0 .3rem; }
+aside .chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+button.chip .g { margin-right: .25rem; }
+aside .ref { font-size: .9rem; margin: .3rem 0; }
+aside .example { border-left: 3px solid var(--line); padding: .3rem .6rem; }
+aside button.copy { margin-left: .5rem; }
+a.lnk { font-size: .85em; white-space: nowrap; }
+a.pagelink { white-space: nowrap; }
+.intro p { margin: .4rem 0; }
+.promo { border: 1px solid var(--ink); padding: .5rem .7rem; margin-bottom: 1rem; font-size: .9rem; }
+.promo p { margin: .2rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+th { font-size: .85rem; color: var(--muted); }
+td.gl { font-family: var(--glyph); font-size: 1.5rem; width: 3rem; text-align: center; }
+tr.row { cursor: pointer; } tr.row:hover { background: var(--region); }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.timeline .yr { color: var(--muted); }
+.timeline .gls { margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .3rem; }
+.guided { padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
+.guided summary { cursor: pointer; }
+.guided ol { max-width: 46rem; }
+.guided li + li { margin-top: .6rem; }
+.guided p { margin: .25rem 0; }
+/* Desktop: the whole explorer fits the window; the map scales down, the panel and lists scroll. */
+@media (min-width: 961px) {
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  header, .guided, .toolbar, footer { flex: none; }
+  .guided[open] { max-height: 40vh; overflow-y: auto; }
+  header { flex-wrap: nowrap; padding: .5rem 1rem; }
+  header h1, header a.pagelink { flex: none; white-space: nowrap; }
+  header p { flex: 1 1 auto; min-width: 0; font-size: .85rem; }
+  nav.tabs { flex: none; }
+  .toolbar { padding: .4rem 1rem; }
+  .guided { padding: .35rem 1rem; }
+  main { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  #view { min-height: 0; overflow-y: auto; padding: .25rem 1rem; }
+  #view > div > svg { position: absolute; top: .25rem; left: 1rem; width: calc(100% - 2rem); height: calc(100% - .5rem); }
+  aside { max-height: none; height: 100%; position: static; }
+  footer { padding: .35rem 1rem; font-size: .75rem; }
+}
+.cite { border: 2px solid #000; padding: .5rem .7rem; margin: 0 0 1rem; font-size: .9rem; }
+.cite p { margin: .2rem 0 0; }
+
+.tour-spot { position: fixed; z-index: 1000; border-radius: 4px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .45); pointer-events: none; transition: all .2s; }
+.tour-block { position: fixed; inset: 0; z-index: 999; }
+.tour-pop { position: fixed; z-index: 1001; width: 22rem; max-width: calc(100vw - 2rem); background: #fff; color: #000; border: 1px solid #000; padding: .8rem 1rem; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+.tour-pop h2 { font-size: 1rem; margin: 0 0 .3rem; }
+.tour-pop p { margin: 0 0 .7rem; }
+.tour-pop .tour-nav { display: flex; align-items: center; gap: .4rem; }
+.tour-pop .tour-n { color: #555; font-size: .8rem; margin-right: auto; }
+.tour-pop button { font: inherit; font-size: .85rem; background: #fff; border: 1px solid #ccc; padding: .1rem .55rem; cursor: pointer; }
+.tour-pop button.tour-next { background: #000; color: #fff; border-color: #000; }
+button.tourbtn { font: inherit; font-size: .85rem; background: #fff; border: 1px solid #ccc; padding: .05rem .5rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="g" aria-hidden="true">⊕</span>Isoglyphs explorer</h1>
+  <p>32 glyphs for the structures that recur across complex systems, how they connect, and where each idea comes from.</p>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" aria-selected="true" data-view="map">Map</button>
+    <button role="tab" aria-selected="false" data-view="list">Dictionary</button>
+    <button role="tab" aria-selected="false" data-view="sources">Sources</button>
+  </nav>
+  <a class="pagelink" href="editor.html">Editor</a>
+  <a class="pagelink" href="learn.html">Learn</a>
+  <a class="pagelink" href="agent.html">Agent skill</a>
+  <button class="tourbtn" id="tourbtn">Tour</button>
+</header>
+<details class="guided">
+  <summary>Follow a feedback loop through the dictionary</summary>
+  <ol id="guided-path"></ol>
+</details>
+<div class="toolbar">
+  <input type="search" id="q" placeholder="Search terms, definitions, authors…" aria-label="Search the dictionary">
+  <label><input type="checkbox" id="showsrc" checked> show sources on the map</label>
+  <div class="families" id="families" aria-label="Filter by family"></div>
+</div>
+<main>
+  <section id="view" aria-live="polite"></section>
+  <aside id="panel"></aside>
+</main>
+<footer>
+  Isoglyphs dictionary version <span id="ver"></span>, <span id="lic"></span>. Glyphs are standard Unicode characters, shown here in the Isoglyphs companion font (SIL Open Font License).
+  Every entry is part of ⊕ complex system; select one to highlight the entries it connects to.
+  Sources name the work that defines each concept; links go to the publisher's record where one exists.
+<br>Cite: Angelov, B., & Espinosa, A. (2026). Reading in Systems: An Inline Glyph Notation for Recognising Structure Across Domains (Version 1.0.0) [Preprint]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24978653">https://doi.org/10.5281/zenodo.24978653</a>
+</footer>
+<template id="preprint"><div class="cite"><strong>Cite the preprint</strong><p>Angelov, B., & Espinosa, A. (2026). Reading in Systems: An Inline Glyph Notation for Recognising Structure Across Domains (Version 1.0.0) [Preprint]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24978653">https://doi.org/10.5281/zenodo.24978653</a></p></div></template>
+<script id="data" type="application/json">{"version": "1.0.0", "license": "CC-BY-4.0", "entries": [{"id": "control-lever", "glyph": "⫯", "codepoint": "U+2AEF", "term": "control lever", "definition": "A point in a system where deliberate intervention can shift its behaviour, with effects ranging from cosmetic to transformational depending on where the lever sits.", "rationale": "A lever with a knob, standing on a base: a point where a small deliberate push can move the whole system (Meadows's leverage points).", "family": "architectural elements", "larger": ["complex-system"], "siblings": ["signal", "goal", "requisite-variety"], "smaller": [], "sources": ["meadows1999leverage"], "x": 6.5, "y": -1.2, "label": "control lever"}, {"id": "feedback-loop", "glyph": "↺", "codepoint": "U+21BA", "term": "feedback loop", "definition": "A circular causal arrangement in which a system's output is routed back as one of its inputs; reinforcing loops amplify trends, balancing loops counteract them.", "rationale": "An arrow that comes back round to where it started: output routed back as input.", "family": "structures and dynamics", "larger": ["complex-system", "network"], "siblings": [], "smaller": ["causal", "delay", "homeostasis", "tipping-point", "learning"], "sources": ["meadows2008thinking"], "x": -6.5, "y": 2.6, "label": "feedback loop"}, {"id": "variety", "glyph": "⧉", "codepoint": "U+29C9", "term": "variety", "definition": "The number of distinguishable states a system can occupy; the measure of how much a regulator must match to control it.", "rationale": "Two overlapping squares: more than one distinguishable state at once, the quantity a regulator has to match.", "family": "architectural elements", "larger": ["complex-system"], "siblings": ["information", "signal", "noise"], "smaller": ["attenuation"], "sources": ["ashby1956introduction"], "x": 3.65, "y": 2.6, "label": "variety"}, {"id": "requisite-variety", "glyph": "⊜", "codepoint": "U+229C", "term": "requisite variety", "definition": "The match between the variety of a regulator and the variety of the disturbances it has to handle. By Ashby's law, a regulator without this match cannot keep the system within bounds.", "rationale": "Two equal bars held inside a ring: the regulator's variety must equal the variety it faces. Ashby's law: only variety absorbs variety.", "family": "architectural elements", "larger": ["complex-system", "variety"], "siblings": ["control-lever", "goal"], "smaller": ["attenuation", "amplification"], "sources": ["ashby1956introduction"], "x": 3.65, "y": 0.7, "label": "requisite variety"}, {"id": "attenuation", "glyph": "⇊", "codepoint": "U+21CA", "term": "attenuation", "definition": "The reduction of variety in a signal or system before it interacts with another, so that the receiver can absorb what arrives. This is the saving mechanism when dealing with complexity.", "rationale": "Two arrows narrowing downwards: variety reduced before it reaches the receiver (Beer's attenuator).", "family": "structures and dynamics", "larger": ["complex-system", "variety", "requisite-variety"], "siblings": ["amplification", "information", "signal", "noise"], "smaller": [], "sources": ["beer1979heart"], "x": -3.65, "y": 2.6, "label": "attenuation"}, {"id": "amplification", "glyph": "⇈", "codepoint": "U+21C8", "term": "amplification", "definition": "The increase of variety or signal so that a small regulating action can act on a large system; the inverse of attenuation. This is like a lever used on a tipping point.", "rationale": "Two arrows opening upwards: the mirror of attenuation, a small action widened to act on a large system (Beer's amplifier).", "family": "structures and dynamics", "larger": ["complex-system", "variety", "requisite-variety"], "siblings": ["attenuation", "signal"], "smaller": [], "sources": ["beer1979heart"], "x": -3.65, "y": 0.7, "label": "amplification"}, {"id": "white-box-system", "glyph": "□", "codepoint": "U+25A1", "term": "white box system", "definition": "A system whose internal workings are accessible to the observer, so that its behaviour can be explained by reference to its parts. By definition, emergent properties also become apparent.", "rationale": "An open, light square: the inside can be seen, so behaviour can be explained from the parts. The light twin of ■.", "family": "epistemic stances", "larger": ["complex-system"], "siblings": ["black-box-system", "observer"], "smaller": [], "sources": ["ashby1956introduction"], "x": 5.075, "y": 6.2, "label": "white box"}, {"id": "goal", "glyph": "◎", "codepoint": "U+25CE", "term": "goal", "definition": "The state or trajectory a system is steered toward, whether designed in by its makers or emergent from its dynamics.", "rationale": "A target: the state the system is steered towards, with the solid centre as the reference a regulator compares against.", "family": "architectural elements", "larger": ["complex-system"], "siblings": ["control-lever", "signal", "requisite-variety"], "smaller": ["homeostasis"], "sources": ["rosenblueth1943behavior"], "x": 3.65, "y": -1.2, "label": "goal"}, {"id": "emergence", "glyph": "△", "codepoint": "U+25B3", "term": "emergence", "definition": "A property of the whole that is absent from any of its parts, arising from how the parts interact.", "rationale": "Three corners and no edges, after Kanizsa's illusory triangle: the triangle is seen in the whole but drawn in none of the parts.", "family": "structures and dynamics", "larger": ["complex-system"], "siblings": ["tipping-point", "self-organization"], "smaller": [], "sources": ["anderson1972more"], "x": -6.5, "y": -1.2, "label": "emergence"}, {"id": "complex-system", "glyph": "⊕", "codepoint": "U+2295", "term": "complex system", "definition": "A system whose macroscopic behaviour arises from the interactions of many parts and cannot be inferred by studying the parts in isolation.", "rationale": "A bounded whole crossed by interacting parts: the circle closes the system, the cross marks the interactions inside it. As the root, it keeps the plainest form of the circled family.", "family": "root", "larger": [], "siblings": [], "smaller": ["subsystem", "boundary", "observer", "white-box-system", "black-box-system", "feedback-loop", "self-organization", "emergence", "tipping-point", "path-dependence", "homeostasis", "attenuation", "amplification", "learning", "fragile", "robust", "antifragile", "resilience", "control-lever", "requisite-variety", "signal", "goal", "information", "noise", "variety", "constraint", "stock", "network", "centralized-control", "causal", "delay"], "sources": ["simon1962architecture"], "x": 0.0, "y": 0.0, "label": "complex system"}, {"id": "tipping-point", "glyph": "↷", "codepoint": "U+21B7", "term": "tipping point", "definition": "A threshold beyond which a small additional perturbation flips a system into a qualitatively different and often irreversible state.", "rationale": "A ball balanced on a crest, with an arrow falling down the far side: a small push tips the system into a different, often irreversible state. The unstable twin of ◡ resilience, the ball in a basin. ↷ was chosen over ↯ (lightning bolt), which read like a Sig rune.", "family": "structures and dynamics", "larger": ["complex-system", "feedback-loop"], "siblings": ["emergence", "delay", "fragile"], "smaller": [], "sources": ["scheffer2009early"], "x": -6.5, "y": 0.7, "label": "tipping point"}, {"id": "causal", "glyph": "⇀", "codepoint": "U+21C0", "term": "causal relation", "definition": "A directed influence relation between two parts of a system, where a change in one produces a change in the other.", "rationale": "A single harpoon: one directed influence. It is the basic arrow that ⇌ doubles and ⇢ breaks into dashes.", "family": "atomic relations", "larger": ["feedback-loop", "complex-system"], "siblings": [], "smaller": ["delay"], "sources": ["meadows2008thinking"], "x": -1.425, "y": 6.2, "label": "causal relation"}, {"id": "delay", "glyph": "⇢", "codepoint": "U+21E2", "term": "delay", "definition": "The gap in time between a cause and its effect, often the source of misjudgement when systems are read as if they responded instantly.", "rationale": "A causal arrow broken into dashes: the influence still arrives, but time passes in the gaps.", "family": "atomic relations", "larger": ["causal", "feedback-loop", "complex-system"], "siblings": ["noise", "tipping-point"], "smaller": [], "sources": ["forrester1971counterintuitive"], "x": 1.425, "y": 6.2, "label": "delay"}, {"id": "fragile", "glyph": "⊗", "codepoint": "U+2297", "term": "fragile", "definition": "A system that breaks under volatility, errors, or stress, losing capacity rather than maintaining or gaining it.", "rationale": "A thin ring that has cracked: the outline itself fails under stress, and the X marks the break. First of Taleb's triad ⊗ ⊡ ⊛.", "family": "response stances", "larger": ["complex-system"], "siblings": ["robust", "antifragile", "tipping-point"], "smaller": [], "sources": ["Taleb2012"], "x": -7.6, "y": -4.7, "label": "fragile"}, {"id": "robust", "glyph": "⊡", "codepoint": "U+22A1", "term": "robust", "definition": "A system that resists volatility, errors, or stress without losing capacity, but also without improving.", "rationale": "Heavy walls around a fixed core: stress meets a frame that holds, and the centre neither breaks nor grows. Middle of Taleb's triad.", "family": "response stances", "larger": ["complex-system"], "siblings": ["fragile", "antifragile", "resilience"], "smaller": ["homeostasis"], "sources": ["Taleb2012"], "x": -3.2, "y": -4.7, "label": "robust"}, {"id": "antifragile", "glyph": "⊛", "codepoint": "U+229B", "term": "antifragile", "definition": "A system that gains from disorder, improving its capacity in response to controlled exposure to volatility, errors, or stress.", "rationale": "Rays that burst through the ring: capacity grows past its own container when exposed to disorder. Last of Taleb's triad.", "family": "response stances", "larger": ["complex-system"], "siblings": ["fragile", "robust"], "smaller": ["learning"], "sources": ["Taleb2012"], "x": -9.8, "y": -4.7, "label": "antifragile"}, {"id": "signal", "glyph": "∡", "codepoint": "U+2221", "term": "signal / measurement", "definition": "An observation extracted from a system, made informative by being read against expected variation.", "rationale": "An angle with its measuring arc: a reading taken against a reference line, as a signal is read against expected variation (Shewhart).", "family": "architectural elements", "larger": ["complex-system"], "siblings": ["control-lever", "goal", "information", "noise", "attenuation", "variety"], "smaller": [], "sources": ["shannon1948mathematical"], "x": 6.5, "y": 0.7, "label": "signal / measurement"}, {"id": "black-box-system", "glyph": "■", "codepoint": "U+25A0", "term": "black box system", "definition": "A system whose internal workings are not accessible to the observer, so that its behaviour can only be inferred from inputs and outputs.", "rationale": "A solid square: nothing inside can be seen, only inputs and outputs. Ashby's black box.", "family": "epistemic stances", "larger": ["complex-system"], "siblings": ["white-box-system", "observer"], "smaller": [], "sources": ["ashby1956introduction"], "x": 7.925, "y": 6.2, "label": "black box"}, {"id": "observer", "glyph": "⊙", "codepoint": "U+2299", "term": "observer", "definition": "The position from which a system is distinguished, measured, and described; what counts as signal, boundary, or goal depends on who is observing and from where.", "rationale": "An eye: the place from which a distinction is drawn. The circled dot also reads, in physics, as an arrow coming straight at the viewer.", "family": "distinctions", "larger": ["complex-system"], "siblings": ["signal", "white-box-system", "black-box-system", "variety", "boundary"], "smaller": [], "sources": ["foerster2003cybernetics"], "x": 5.075, "y": -4.7, "label": "observer"}, {"id": "boundary", "glyph": "⬚", "codepoint": "U+2B1A", "term": "boundary", "definition": "The distinction that separates a system from its environment and/or another system; every system claim presupposes a choice of where the inside ends.", "rationale": "Only the corners of a square: a boundary is a distinction someone draws, not a wall that is there (after Spencer-Brown's \"draw a distinction\").", "family": "distinctions", "larger": ["complex-system"], "siblings": ["observer", "subsystem", "network", "constraint"], "smaller": [], "sources": ["spencerbrown1969laws"], "x": 7.925, "y": -4.7, "label": "boundary"}, {"id": "information", "glyph": "ⓘ", "codepoint": "U+24D8", "term": "information", "definition": "Anything that reduces the receiver's uncertainty about a system, or changes its expectation of what comes next.", "rationale": "The familiar information sign, read at once by any reader; the solid disc sets it apart from the open rings of the circled family.", "family": "architectural elements", "larger": ["complex-system"], "siblings": ["signal", "noise", "attenuation", "variety", "learning"], "smaller": [], "sources": ["shannon1948mathematical"], "x": 9.35, "y": 2.6, "label": "information"}, {"id": "noise", "glyph": "∿", "codepoint": "U+223F", "term": "noise", "definition": "Variation in a signal that obscures rather than informs, raising the receiver's uncertainty rather than reducing it. The “fog of war” affecting information flows adversely.", "rationale": "An uneven wave: variation that does not repeat cleanly enough to carry a message.", "family": "architectural elements", "larger": ["complex-system"], "siblings": ["information", "signal", "variety", "delay"], "smaller": [], "sources": ["shannon1948mathematical"], "x": 9.35, "y": 0.7, "label": "noise"}, {"id": "homeostasis", "glyph": "⇌", "codepoint": "U+21CC", "term": "homeostasis", "definition": "A system's maintenance of an internal state within tolerable bounds despite external perturbations, achieved by balancing feedback.", "rationale": "Two opposed causal harpoons: corrections in both directions that hold a variable between them, a balancing loop.", "family": "structures and dynamics", "larger": ["complex-system", "feedback-loop", "goal", "robust"], "siblings": ["stock", "resilience"], "smaller": [], "sources": ["cannon1929organization"], "x": -3.65, "y": -1.2, "label": "homeostasis"}, {"id": "network", "glyph": "∷", "codepoint": "U+2237", "term": "decentralisation", "definition": "An organisational form in which decisions, control, and influence are distributed across many nodes rather than concentrated in a single hierarchy.", "rationale": "Four equal nodes and no centre: control and influence spread across many points. The opposite of ⊤.", "family": "organisational forms", "larger": ["complex-system"], "siblings": ["subsystem", "learning", "centralized-control"], "smaller": ["feedback-loop"], "sources": ["ostrom1990governing"], "x": -5.075, "y": 6.2, "label": "decentralisation"}, {"id": "centralized-control", "glyph": "⊤", "codepoint": "U+22A4", "term": "centralised control", "definition": "A structure in which authority concentrates at a single point and propagates downward through subordinate units; the organisational opposite of decentralized governance.", "rationale": "A heavy bar on a single stem: authority concentrated at the top and passed down one line. The opposite of ∷.", "family": "organisational forms", "larger": ["complex-system"], "siblings": ["network", "control-lever", "goal"], "smaller": [], "sources": ["beer1972brain"], "x": -7.925, "y": 6.2, "label": "centralised control"}, {"id": "subsystem", "glyph": "⧈", "codepoint": "U+29C8", "term": "subsystem", "definition": "A part of a larger system that itself has system-like structure and behaviour, often with its own internal feedback and goals.", "rationale": "A square inside a square: a part that is itself a whole, after Beer's recursive system theorem.", "family": "structural part", "larger": ["complex-system"], "siblings": ["network"], "smaller": [], "sources": ["miller1965living"], "x": 0.0, "y": -4.7, "label": "subsystem"}, {"id": "learning", "glyph": "↝", "codepoint": "U+219D", "term": "learning / adaptation", "definition": "A system's modification of its own structure or behaviour in response to information about its environment, so that future performance differs from past.", "rationale": "An arrow that wavers on its way: progress made by correcting course, not by going straight.", "family": "structures and dynamics", "larger": ["complex-system", "antifragile", "feedback-loop", "self-organization"], "siblings": ["information", "network"], "smaller": [], "sources": ["ashby1952design"], "x": -9.35, "y": 0.7, "label": "learning / adaptation"}, {"id": "self-organization", "glyph": "⟡", "codepoint": "U+27E1", "term": "self-organization", "definition": "The arising of ordered structure from local interactions among parts, without a central designer or top-down plan.", "rationale": "A shape pulled into form from its own four points: order made by local forces, with no frame imposed from outside.", "family": "structures and dynamics", "larger": ["complex-system"], "siblings": ["emergence", "feedback-loop"], "smaller": ["learning", "network"], "sources": ["foerster2003selforganizing"], "x": -9.35, "y": 2.6, "label": "self-organisation"}, {"id": "constraint", "glyph": "⊓", "codepoint": "U+2293", "term": "constraint", "definition": "A limit that rules out some of the states a system could otherwise occupy. Variety counts the states that remain possible, and a constraint is what removes the others.", "rationale": "A heavy ceiling on short walls: the limit the system cannot pass; below it, the states it can still occupy stay open.", "family": "architectural elements", "larger": ["complex-system", "variety"], "siblings": ["attenuation", "boundary"], "smaller": [], "sources": ["ashby1956introduction"], "x": 6.5, "y": 2.6, "label": "constraint"}, {"id": "path-dependence", "glyph": "⋔", "codepoint": "U+22D4", "term": "path dependence / hysteresis", "definition": "The dependence of a system's present state on its particular history, such that outcomes cannot be reversed simply by reversing the cause.", "rationale": "A pitchfork: one stem that forks, where the tine you are already on decides where you can go next.", "family": "structures and dynamics", "larger": ["complex-system"], "siblings": ["tipping-point", "delay", "fragile"], "smaller": [], "sources": ["arthur1989competing"], "x": -9.35, "y": -1.2, "label": "path dependence"}, {"id": "resilience", "glyph": "◡", "codepoint": "U+25E1", "term": "resilience", "definition": "A system's capacity to absorb disturbance and reorganize while retaining its essential function and identity, as distinct from merely resisting it.", "rationale": "A ball resting in a wide basin: the width of the basin is how far the system can be pushed and still come back. After Holling, for whom resilience is the capacity to absorb change and persist, as distinct from stability, the speed of return.", "family": "response stances", "larger": ["complex-system"], "siblings": ["robust", "antifragile", "homeostasis"], "smaller": [], "sources": ["holling1973resilience"], "x": -5.4, "y": -4.7, "label": "resilience"}, {"id": "stock", "glyph": "⬓", "codepoint": "U+2B13", "term": "stock / flow", "definition": "An accumulation (stock) and the rate at which it fills or drains (flow); the basic building blocks of system dynamics.", "rationale": "An open tank, half full, after the bathtub of Forrester and Meadows: the level is the stock, its rise and fall is the flow.", "family": "architectural elements", "larger": ["complex-system"], "siblings": ["delay", "feedback-loop", "homeostasis"], "smaller": [], "sources": ["meadows2008thinking"], "x": 9.35, "y": -1.2, "label": "stock / flow"}], "sources": [{"key": "cannon1929organization", "label": "Cannon 1929", "year": 1929, "reference": "Cannon, Walter B. (1929), \"Organization for physiological homeostasis\", Physiological Reviews, Vol. 9 No. 3, pp. 399–431.", "link": "https://doi.org/10.1152/physrev.1929.9.3.399", "entries": ["homeostasis"]}, {"key": "rosenblueth1943behavior", "label": "Rosenblueth et al. 1943", "year": 1943, "reference": "Rosenblueth, Arturo, Wiener, Norbert and Bigelow, Julian (1943), \"Behavior, purpose and teleology\", Philosophy of Science, Vol. 10 No. 1, pp. 18–24.", "link": "https://doi.org/10.1086/286788", "entries": ["goal"]}, {"key": "shannon1948mathematical", "label": "Shannon 1948", "year": 1948, "reference": "Shannon, C. E. (1948), \"A mathematical theory of communication\", Bell System Technical Journal, Vol. 27 No. 3, pp. 379–423.", "link": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x", "entries": ["signal", "information", "noise"]}, {"key": "ashby1952design", "label": "Ashby 1952", "year": 1952, "reference": "Ashby, W. Ross (1952), Design for a Brain, Chapman & Hall, London.", "link": null, "entries": ["learning"]}, {"key": "ashby1956introduction", "label": "Ashby 1956", "year": 1956, "reference": "Ashby, W. Ross (1956), An Introduction to Cybernetics, Chapman and Hall, London.", "link": null, "entries": ["variety", "requisite-variety", "white-box-system", "black-box-system", "constraint"]}, {"key": "simon1962architecture", "label": "Simon 1962", "year": 1962, "reference": "Simon, Herbert A. (1962), \"The architecture of complexity\", Proceedings of the American Philosophical Society, Vol. 106 No. 6, pp. 467–482.", "link": "https://www.jstor.org/stable/985254", "entries": ["complex-system"]}, {"key": "miller1965living", "label": "Miller 1965", "year": 1965, "reference": "Miller, James G. (1965), \"Living systems: Basic concepts\", Behavioral Science, Vol. 10 No. 3, pp. 193–237.", "link": "https://doi.org/10.1002/bs.3830100302", "entries": ["subsystem"]}, {"key": "spencerbrown1969laws", "label": "Spencer-Brown 1969", "year": 1969, "reference": "Spencer-Brown, George (1969), Laws of Form, Allen and Unwin, London.", "link": null, "entries": ["boundary"]}, {"key": "forrester1971counterintuitive", "label": "Forrester 1971", "year": 1971, "reference": "Forrester, Jay W. (1971), \"Counterintuitive Behavior of Social Systems\", Technology Review, Vol. 73 No. 3, pp. 52–68.", "link": null, "entries": ["delay"]}, {"key": "anderson1972more", "label": "Anderson 1972", "year": 1972, "reference": "Anderson, P. W. (1972), \"More is different\", Science, Vol. 177 No. 4047, pp. 393–396.", "link": "https://doi.org/10.1126/science.177.4047.393", "entries": ["emergence"]}, {"key": "beer1972brain", "label": "Beer 1972", "year": 1972, "reference": "Beer, Stafford (1972), Brain of the Firm, Allen Lane, London.", "link": null, "entries": ["centralized-control"]}, {"key": "holling1973resilience", "label": "Holling 1973", "year": 1973, "reference": "Holling, C. S. (1973), \"Resilience and stability of ecological systems\", Annual Review of Ecology and Systematics, Vol. 4, pp. 1–23.", "link": "https://doi.org/10.1146/annurev.es.04.110173.000245", "entries": ["resilience"]}, {"key": "beer1979heart", "label": "Beer 1979", "year": 1979, "reference": "Beer, Stafford (1979), The Heart of Enterprise, John Wiley and Sons, Chichester.", "link": null, "entries": ["attenuation", "amplification"]}, {"key": "arthur1989competing", "label": "Arthur 1989", "year": 1989, "reference": "Arthur, W. Brian (1989), \"Competing technologies, increasing returns, and lock-in by historical events\", The Economic Journal, Vol. 99 No. 394, pp. 116–131.", "link": "https://doi.org/10.2307/2234208", "entries": ["path-dependence"]}, {"key": "ostrom1990governing", "label": "Ostrom 1990", "year": 1990, "reference": "Ostrom, Elinor (1990), Governing the Commons: The Evolution of Institutions for Collective Action, Cambridge University Press.", "link": null, "entries": ["network"]}, {"key": "meadows1999leverage", "label": "Meadows 1999", "year": 1999, "reference": "Meadows, Donella H. (1999), Leverage Points: Places to Intervene in a System, Hartland, VT.", "link": null, "entries": ["control-lever"]}, {"key": "foerster2003selforganizing", "label": "von Foerster 1960", "year": 2003, "reference": "von Foerster, Heinz (2003), \"On self-organizing systems and their environments\", in Understanding Understanding: Essays on Cybernetics and Cognition, Springer, New York, pp. 1–19.", "link": "https://doi.org/10.1007/0-387-21722-3_1", "entries": ["self-organization"]}, {"key": "foerster2003cybernetics", "label": "von Foerster 2003", "year": 2003, "reference": "von Foerster, Heinz (2003), \"Cybernetics of cybernetics\", in Understanding Understanding: Essays on Cybernetics and Cognition, Springer, New York, pp. 283–286.", "link": "https://doi.org/10.1007/0-387-21722-3_13", "entries": ["observer"]}, {"key": "meadows2008thinking", "label": "Meadows 2008", "year": 2008, "reference": "Meadows, Donella H (2008), Thinking in Systems: A Primer, Chelsea Green Publishing.", "link": null, "entries": ["feedback-loop", "causal", "stock"]}, {"key": "scheffer2009early", "label": "Scheffer et al. 2009", "year": 2009, "reference": "Scheffer, Marten, Bascompte, Jordi, Brock, William A., Brovkin, Victor, Carpenter, Stephen R., Dakos, Vasilis, Held, Hermann, van Nes, Egbert H., Rietkerk, Max and Sugihara, George (2009), \"Early-warning signals for critical transitions\", Nature, Vol. 461 No. 7260, pp. 53–59.", "link": "https://doi.org/10.1038/nature08227", "entries": ["tipping-point"]}, {"key": "Taleb2012", "label": "Taleb 2012", "year": 2012, "reference": "Taleb, Nassim Nicholas (2012), Antifragile: how to live in a world we don't understand, Allen Lane London.", "link": null, "entries": ["fragile", "robust", "antifragile"]}], "families": [{"family": "organisational forms", "title": "Organisational forms", "x": -6.5, "y": 7.1000000000000005}, {"family": "atomic relations", "title": "Atomic relations", "x": 0.0, "y": 7.1000000000000005}, {"family": "epistemic stances", "title": "Knowledge of internal workings", "x": 6.5, "y": 7.1000000000000005}, {"family": "structures and dynamics", "title": "Structures and dynamics", "x": -6.5, "y": 3.5}, {"family": "architectural elements", "title": "Architectural elements", "x": 6.5, "y": 3.5}, {"family": "response stances", "title": "Response stances", "x": -6.5, "y": -3.8000000000000003}, {"family": "structural part", "title": "Structural part", "x": 0.0, "y": -3.8000000000000003}, {"family": "distinctions", "title": "Distinctions", "x": 6.5, "y": -3.8000000000000003}], "guided_path": [["complex-system", "Start with the whole system and look for structures within it."], ["feedback-loop", "Look for a chain of effects that returns to influence its starting point."], ["causal", "Follow one cause-and-effect link within the loop."], ["delay", "Ask how much time passes between the cause and its effect."]]}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const E = Object.fromEntries(D.entries.map(e => [e.id, e]));
+const S = Object.fromEntries(D.sources.map(s => [s.key, s]));
+const FAMS = D.families.map(r => r.family);
+const state = { view: "map", sel: null, q: "", off: new Set() };
+document.getElementById("ver").textContent = D.version;
+document.getElementById("lic").textContent = D.license.replace("CC-BY-4.0", "CC BY 4.0");
+
+const el = (tag, attrs = {}, ...kids) => {
+  const svgTags = ["svg","g","rect","circle","text","path","line","defs","marker","title"];
+  const n = svgTags.includes(tag) ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) n.setAttribute(k, v);
+  }
+  for (const k of kids.flat(Infinity)) if (k !== null && k !== undefined && k !== false) n.append(k.nodeType ? k : String(k));
+  return n;
+};
+const esc = s => s;
+
+for (const [id, explanation] of D.guided_path) {
+  const entry = E[id];
+  document.getElementById("guided-path").append(el("li", {},
+    el("strong", {}, entry.term, " ", el("span", { class: "g", "aria-hidden": "true" }, entry.glyph)),
+    el("p", {}, explanation),
+    el("p", {}, entry.definition),
+    entry.sources.map(key => {
+      const source = S[key];
+      return el("p", { class: "ref" },
+        source.link ? el("a", { href: source.link }, source.reference) : source.reference);
+    })));
+}
+
+function matches(e) {
+  if (state.off.has(e.family)) return false;
+  if (!state.q) return true;
+  const q = state.q.toLowerCase();
+  const src = e.sources.map(k => S[k].reference).join(" ");
+  return [e.term, e.definition, e.rationale, e.glyph, e.family, src].join(" ").toLowerCase().includes(q);
+}
+function neighbours(id) {
+  const e = E[id], out = new Set([id, ...e.larger, ...e.smaller, ...e.siblings]);
+  for (const o of D.entries) if (o.larger.includes(id) || o.smaller.includes(id) || o.siblings.includes(id)) out.add(o.id);
+  return out;
+}
+
+// ---------- map ----------
+function drawMap() {
+  const svg = el("svg", { viewBox: "-11.3 -7.6 22.6 13.9", role: "img", "aria-label": "Map of the Isoglyphs dictionary, grouped by family around complex system" });
+  const nb = state.sel ? neighbours(state.sel) : null;
+  for (const f of D.families)
+    svg.append(el("text", { class: "heading" + (state.off.has(f.family) ? " dim" : ""), x: f.x, y: -f.y }, f.title));
+  // The root, drawn as the paper's centre box.
+  const root = E["complex-system"];
+  for (const e of D.entries) {
+    const centre = e.id === root.id, [x, y] = [e.x, -e.y];
+    const src = e.sources.map(k => S[k].label).join("; ");
+    const g = el("g", {
+      class: "node" + (centre ? " root" : "") + (state.sel === e.id ? " selected" : "") + ((nb && !nb.has(e.id)) || !matches(e) ? " dim" : ""),
+      tabindex: 0, role: "button", "aria-label": `${e.term}, ${e.glyph}`,
+      onclick: () => select(e.id), onkeydown: ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(e.id); } },
+    }, el("title", {}, `${e.glyph} ${e.term}`));
+    if (centre) {
+      g.append(el("rect", { class: "hit", x: -2.15, y: -1.65, width: 4.3, height: 3.3 }),
+        el("text", { class: "rootlbl", x: 0, y: -1.05 }, "DICTIONARY ROOT"),
+        el("text", { class: "glyph", x: 0, y: -.35, style: "font-size:1.05px" }, e.glyph),
+        el("text", { class: "term", x: 0, y: .42, style: "font-size:.42px;font-weight:600" }, e.label),
+        el("text", { class: "note", x: 0, y: .95 }, "All other entries link to this root"),
+        el("text", { class: "src", x: 0, y: 1.35 }, src));
+    } else {
+      const lines = [e.label];
+      const lh = .36, h = 1.05 + lines.length * lh + (src ? .3 : 0);
+      g.append(el("rect", { class: "hit", x: x - 1.2, y: y - .5, width: 2.4, height: h, rx: .12 }),
+        el("text", { class: "glyph", x, y }, e.glyph));
+      lines.forEach((t, i) => g.append(el("text", { class: "term", x, y: y + .75 + i * lh }, t)));
+      if (src) g.append(el("text", { class: "src", x, y: y + .75 + lines.length * lh }, src));
+    }
+    svg.append(g);
+  }
+  return el("div", { class: document.getElementById("showsrc").checked ? "" : "hide-src" }, svg);
+}
+
+// ---------- dictionary table ----------
+function drawList() {
+  const rows = D.entries.filter(matches).sort((a, b) => FAMS.indexOf(a.family) - FAMS.indexOf(b.family) || a.term.localeCompare(b.term));
+  return el("table", {}, el("thead", {}, el("tr", {}, ["", "Term", "Definition", "Source"].map(h => el("th", {}, h)))),
+    el("tbody", {}, rows.map(e => el("tr", { class: "row", onclick: () => select(e.id) },
+      el("td", { class: "gl" }, e.glyph),
+      el("td", {}, el("strong", {}, e.term), el("div", { class: "meta", style: "color:var(--muted);font-size:.85rem" }, e.family)),
+      el("td", {}, e.definition),
+      el("td", {}, e.sources.map(k => S[k].label).join("; "))))));
+}
+
+// ---------- sources timeline ----------
+function drawSources() {
+  const q = state.q.toLowerCase();
+  const list = D.sources.filter(s => s.entries.some(id => matches(E[id])) || (q && s.reference.toLowerCase().includes(q)));
+  return el("div", {},
+    el("p", { class: "intro", style: "color:var(--muted);max-width:46rem" }, "The works that define the dictionary's concepts, in order of publication. Together they trace a century of thinking about systems, from physiology and engineering to ecology and economics. Select a glyph to open its entry."),
+    el("ol", { class: "timeline" }, list.map(s => el("li", {},
+      el("div", { class: "yr" }, s.year),
+      el("div", {},
+        el("div", {}, s.reference, s.link ? [" ", el("a", { href: s.link, target: "_blank", rel: "noopener", class: "lnk" }, s.link.includes("doi.org") ? "DOI ↗" : "link ↗")] : null),
+        el("div", { class: "gls" }, s.entries.map(id => chip(id))))))));
+}
+
+// ---------- panel ----------
+function chip(id) {
+  const e = E[id]; if (!e) return null;
+  return el("button", { class: "chip", onclick: () => select(id) }, el("span", { class: "g" }, e.glyph), e.term);
+}
+function drawPanel() {
+  const p = document.getElementById("panel"); p.replaceChildren();
+  if (!state.sel) {
+    p.append(el("div", { class: "intro" },
+      document.getElementById("preprint").content.cloneNode(true),
+      el("div", { class: "promo" },
+        el("strong", {}, "Gloss with an AI agent"),
+        el("p", {}, "Load the glossing skill into your agent and have it mark up a text for you to check."),
+        el("a", { href: "agent.html" }, "Get the agent skill →")),
+      el("h2", {}, "How to read the map"),
+      el("p", {}, "Each glyph is an isoglyph: one Unicode character for one structure that recurs across domains, such as ↺ feedback loop or ⇢ delay. The headings group them into families, around the dictionary root ⊕ complex system."),
+      el("p", {}, "Select a glyph to see its definition, the work that defines it and the entries it connects to; those stay highlighted on the map. A ⇀ causal relation, for example, is part of a ↺ feedback loop and can be qualified by a ⇢ delay."),
+      el("p", {}, "The grey line under each term names the work associated with the concept."),
+      el("h3", {}, "The pairing rule"),
+      el("p", { class: "example" }, "The first time a glyph appears in a text it stands next to its term, as in “body temperature stays within bounds through balancing feedback (homeostasis ", el("span", { class: "g" }, "⇌"), ")”. After that the glyph can appear alone.")));
+    return;
+  }
+  const e = E[state.sel];
+  const copy = el("button", { class: "copy", onclick: async ev => { try { await navigator.clipboard.writeText(e.glyph); ev.target.textContent = "copied"; setTimeout(() => ev.target.textContent = "copy glyph", 1200); } catch (_) {} } }, "copy glyph");
+  const rel = (label, ids) => ids.filter(i => E[i]).length ? [el("h3", {}, label), el("div", { class: "chips" }, ids.map(chip))] : [];
+  const smallerOf = D.entries.filter(o => o.larger.includes(e.id)).map(o => o.id);
+  const smaller = [...new Set([...e.smaller, ...smallerOf])];
+  p.append(...[
+    el("div", { class: "big", "aria-hidden": "true" }, e.glyph),
+    el("h2", {}, e.term, copy),
+    el("div", { class: "meta" }, `${e.codepoint} · ${e.family}`),
+    el("h3", {}, "Definition"), el("p", {}, e.definition),
+    e.rationale ? [el("h3", {}, "Why this shape"), el("p", {}, e.rationale)] : null,
+    el("h3", {}, "First use in a text"),
+    el("p", { class: "example" }, `… (${e.term.split(" / ")[0]} `, el("span", { class: "g" }, e.glyph), ") …"),
+    ...rel("Part of", e.larger), ...rel("Siblings", e.siblings), ...rel("Contains", smaller),
+    e.sources.length ? [el("h3", {}, e.sources.length > 1 ? "Sources" : "Source"),
+      e.sources.map(k => el("p", { class: "ref" }, S[k].reference, S[k].link ? [" ", el("a", { href: S[k].link, target: "_blank", rel: "noopener", class: "lnk" }, S[k].link.includes("doi.org") ? "DOI ↗" : "link ↗")] : null))] : null,
+    el("p", { style: "margin-top:1.2rem" }, el("button", { class: "chip", onclick: () => select(null) }, "← back to overview")),
+  ].flat(Infinity).filter(Boolean));
+}
+
+// ---------- wiring ----------
+function render() {
+  const v = document.getElementById("view");
+  v.replaceChildren(state.view === "map" ? drawMap() : state.view === "list" ? drawList() : drawSources());
+  drawPanel();
+  for (const b of document.querySelectorAll("nav.tabs button")) b.setAttribute("aria-selected", b.dataset.view === state.view);
+  for (const b of document.querySelectorAll("#families button")) b.classList.toggle("off", state.off.has(b.dataset.f));
+}
+function select(id) {
+  state.sel = id && state.sel === id && state.view === "map" ? null : id;
+  history.replaceState(null, "", state.sel ? "#" + state.sel : location.pathname);
+  render();
+  if (state.sel && window.innerWidth < 960) document.getElementById("panel").scrollIntoView({ behavior: "smooth" });
+}
+for (const f of FAMS) document.getElementById("families").append(el("button", { "data-f": f, onclick: () => { state.off.has(f) ? state.off.delete(f) : state.off.add(f); render(); } }, f));
+for (const b of document.querySelectorAll("nav.tabs button")) b.addEventListener("click", () => { state.view = b.dataset.view; render(); });
+document.getElementById("q").addEventListener("input", ev => { state.q = ev.target.value.trim(); render(); });
+document.getElementById("showsrc").addEventListener("change", render);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") select(null); });
+const h = decodeURIComponent(location.hash.slice(1));
+if (E[h]) state.sel = h; else if (h === "list" || h === "sources") state.view = h;
+for (const b of document.querySelectorAll("nav.tabs button")) b.addEventListener("click", () => history.replaceState(null, "", b.dataset.view === "map" ? location.pathname : "#" + b.dataset.view));
+render();
+</script>
+<script>
+
+function isoTour(key, steps, auto) {
+  const $ = s => s ? document.querySelector(s) : null;
+  let i = 0, spot, pop, block;
+  const seen = () => { try { return localStorage.getItem(key) === "1"; } catch (_) { return true; } };
+  const mark = () => { try { localStorage.setItem(key, "1"); } catch (_) {} };
+  function end() {
+    mark();
+    for (const n of [spot, pop, block]) n && n.remove();
+    spot = pop = block = null;
+    document.removeEventListener("keydown", keys, true);
+    removeEventListener("resize", place);
+  }
+  function keys(ev) {
+    if (ev.key === "Escape") end();
+    else if (ev.key === "ArrowRight" || ev.key === "Enter") go(i + 1);
+    else if (ev.key === "ArrowLeft") go(i - 1);
+    else return;
+    ev.preventDefault(); ev.stopPropagation();
+  }
+  function place() {
+    if (!pop) return;
+    const t = $(steps[i].sel), W = innerWidth, H = innerHeight, m = 12;
+    if (!t) {
+      spot.style.cssText = "left:50%;top:50%;width:0;height:0";
+      pop.style.left = Math.max(16, (W - pop.offsetWidth) / 2) + "px";
+      pop.style.top = Math.max(16, (H - pop.offsetHeight) / 2) + "px";
+      return;
+    }
+    const r = t.getBoundingClientRect();
+    const top = Math.max(4, r.top - 6), bottom = Math.min(H - 4, r.bottom + 6);
+    Object.assign(spot.style, { left: (r.left - 6) + "px", top: top + "px", width: (r.width + 12) + "px", height: (bottom - top) + "px" });
+    const ph = pop.offsetHeight, pw = pop.offsetWidth;
+    let y;
+    if (bottom + m + ph < H) y = bottom + m;
+    else if (top - m - ph > 0) y = top - m - ph;
+    else if (r.right + m + pw < W) { pop.style.left = (r.right + m) + "px"; pop.style.top = Math.max(16, Math.min(H - ph - 16, r.top)) + "px"; return; }
+    else y = H - ph - 16;
+    pop.style.top = y + "px";
+    pop.style.left = Math.max(16, Math.min(W - pw - 16, r.left)) + "px";
+  }
+  function go(n) {
+    const dir = n >= i ? 1 : -1;
+    while (n >= 0 && n < steps.length && steps[n].sel && !$(steps[n].sel)) n += dir;
+    if (n < 0) return;
+    if (n >= steps.length) return end();
+    i = n;
+    const s = steps[i], t = $(s.sel);
+    if (t) t.scrollIntoView({ block: "nearest" });
+    pop.replaceChildren();
+    const h = document.createElement("h2"); h.textContent = s.title;
+    const p = document.createElement("p"); p.textContent = s.text;
+    const nav = document.createElement("div"); nav.className = "tour-nav";
+    const num = document.createElement("span"); num.className = "tour-n"; num.textContent = `${i + 1} of ${steps.length}`;
+    const btn = (label, cls, f) => { const b = document.createElement("button"); b.textContent = label; b.className = cls; b.onclick = f; return b; };
+    nav.append(num, btn("Skip", "", end));
+    if (i > 0) nav.append(btn("Back", "", () => go(i - 1)));
+    nav.append(btn(i === steps.length - 1 ? "Done" : "Next", "tour-next", () => go(i + 1)));
+    pop.append(h, p, nav);
+    pop.querySelector(".tour-next").focus();
+    requestAnimationFrame(place);
+  }
+  function start() {
+    if (pop) end();
+    block = document.createElement("div"); block.className = "tour-block";
+    spot = document.createElement("div"); spot.className = "tour-spot";
+    pop = document.createElement("div"); pop.className = "tour-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Page tour");
+    document.body.append(block, spot, pop);
+    document.addEventListener("keydown", keys, true);
+    addEventListener("resize", place);
+    go(0);
+  }
+  const b = document.getElementById("tourbtn");
+  if (b) b.addEventListener("click", start);
+  if (auto && !seen() && !/[?&]notour\b/.test(location.search)) setTimeout(start, 400);
+}
+
+isoTour("isoglyphs-tour-explorer", [{"title": "The Isoglyphs explorer", "text": "Isoglyphs are 32 glyphs for the structures that recur across complex systems. This page shows what each one means and how they connect."}, {"sel": "#view", "title": "The map", "text": "The 32 glyphs, grouped by family around the root, ⊕ complex system. Click a glyph to select it; its related entries stay highlighted."}, {"sel": "#panel", "title": "Details", "text": "The selected glyph's definition, why it has this shape, how to write it on first use, its related entries and the work that defines it."}, {"sel": "nav.tabs", "title": "Other views", "text": "Switch to the full dictionary as a table, or to a timeline of the sources."}, {"sel": ".toolbar", "title": "Search and filter", "text": "Search terms, definitions and authors, or hide families you don't need."}, {"sel": ".guided", "title": "A guided path", "text": "New here? Follow one feedback loop through the dictionary, step by step."}, {"sel": "a.pagelink", "title": "Write and practise", "text": "Write prose with isoglyphs in the editor, or learn them in Learn. The agent skill lets an AI model gloss for you. Replay this tour with the Tour button."}], true);
+</script>
+</body>
+</html>

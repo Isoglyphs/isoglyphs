@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: Validate dictionary
+        run: uv run tools/validate_dictionary.py
+      - name: Fetch pinned fallback fonts
+        run: uv run tools/fetch_fonts.py
+      - name: Confusability baseline (fallback fonts)
+        run: uv run tools/confusability.py --baseline
+      - name: Build font
+        run: uv run build/build_font.py
+      - name: Confusability (new font vs fallbacks)
+        run: uv run tools/confusability.py --baseline --font dist/Isoglyphs-Regular.otf --threshold 0.70  # see GOVERNANCE.md
+      - name: fontbakery (universal profile, exceptions in fontbakery.yml)
+        run: |
+          uv run fontbakery check-universal --configuration fontbakery.yml dist/Isoglyphs-Regular.ttf
+          uv run fontbakery check-universal --configuration fontbakery.yml dist/Isoglyphs-Regular.otf
+      - name: Build specimen
+        run: uv run build/build_specimen.py
+      - name: Build integrations (CSS, .sty, examples, dictionary.md)
+        run: uv run build/build_integrations.py
+      - name: Build and verify dictionary explorer
+        run: |
+          uv run build/build_site.py
+          uv run build/build_editor.py
+          uv run build/build_learn.py
+          uv run build/build_skill.py
+          uv run pytest tests/test_explorer.py
+          git diff --exit-code -- docs/index.html docs/editor.html docs/learn.html docs/.nojekyll docs/agent.html docs/skill/SKILL.md
+      - uses: r-lib/actions/setup-pandoc@v2
+        with:
+          pandoc-version: "3.8.3"
+      - uses: wtfjoke/setup-tectonic@v3
+      - name: PDF specimen (pandoc + tectonic)
+        run: uv run build/build_specimen_pdf.py
+      - name: Cheat sheet PDF (tectonic)
+        run: uv run build/build_cheatsheet.py
