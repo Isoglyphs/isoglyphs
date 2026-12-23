@@ -209,20 +209,10 @@ names ("circled times"), not the concepts; see ACCESSIBILITY.md.
 
 
 def dictionary_md(data: dict) -> str:
-    by_id = {e["id"]: e for e in data["entries"]}
-
-    def links(ids: list[str]) -> str:
-        return ", ".join(f"{by_id[i]['glyph']} {by_id[i]['term']}" for i in ids) or "–"
-
     rows = []
     for e in sorted(data["entries"], key=lambda e: (e["family"] != "root", e["family"], e["term"])):
-        rel = e["connected_to"]
-        connected = "; ".join(
-            f"{label}: {links(rel[key])}" for key, label in (("larger", "larger"), ("siblings", "siblings"), ("smaller", "smaller"))
-            if rel[key]
-        )
         sources = "; ".join(s["label"] for s in e.get("sources", [])) or "–"
-        cells = [e["glyph"], f"**{e['term']}**", e["codepoint"], e["family"], e["definition"], connected, sources]
+        cells = [e["glyph"], f"**{e['term']}**", e["codepoint"], e["family"], e["definition"], sources]
         rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     return f"""# Isoglyphs dictionary
 
@@ -230,8 +220,8 @@ Version {data['version']} · {len(data['entries'])} entries · CC BY 4.0 · sour
 
 <!-- {GENERATED} -->
 
-| Glyph | Term | Code point | Family | Definition | Connected to | Source |
-|---|---|---|---|---|---|---|
+| Glyph | Term | Code point | Family | Definition | Source |
+|---|---|---|---|---|---|
 """ + "\n".join(rows) + "\n\nSources are the works that define each concept; full references are in data/sources.bib.\n"
 
 

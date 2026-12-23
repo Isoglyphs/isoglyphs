@@ -18,7 +18,7 @@ keywords:
   - Unicode
 abstract: >-
   A versioned dictionary of 32 glyphs for cybernetic and complex-systems
-  structures, used inline in prose, with an open companion font (SIL OFL 1.1)
+  patterns, used inline in prose, with an open companion font (SIL OFL 1.1)
   that redraws the standard Unicode code points. The dictionary data is
   licensed CC BY 4.0.
 repository-code: "https://github.com/Isoglyphs/isoglyphs"

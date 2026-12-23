@@ -6,7 +6,7 @@ Writes docs/ (publish it with Settings > Pages > "Deploy from a branch", folder 
                                       (links to docs/editor.html, built by build/build_editor.py)
   docs/fonts/Isoglyphs-Regular.woff2  copied from dist/
 
-Data comes from data/dictionary.json (entries, relations, sources) and
+Data comes from data/dictionary.json (entries and sources) and
 data/sources.bib (full references for the sources). Everything is embedded in
 the page, so it also works when opened straight from disk.
 
@@ -28,7 +28,8 @@ from build.tour import inject as inject_tour  # noqa: E402
 DOCS = ROOT / "docs"
 
 # Layout of the map: Figure 1 of the paper (dictionary map network). Families sit under headings around the
-# root ⊕ complex system, with no relation lines; relations show on selection.
+# root ⊕ complex system. The relations in dictionary.json (connected_to) are not shown,
+# following the paper, which dropped them (2026-12-23).
 # (family, heading, centre x, first row y, columns, member ids left to right,
 # top to bottom). Units are the figure's centimetres; y points up.
 LAYOUT = (
@@ -63,12 +64,6 @@ def positions() -> dict[str, tuple[float, float]]:
     return pos
 
 
-GUIDED_PATH = (
-    ("complex-system", "Start with the whole system and look for structures within it."),
-    ("feedback-loop", "Look for a chain of effects that returns to influence its starting point."),
-    ("causal", "Follow one cause-and-effect link within the loop."),
-    ("delay", "Ask how much time passes between the cause and its effect."),
-)
 
 
 def parse_bib(text: str) -> dict[str, dict[str, str]]:
@@ -143,31 +138,21 @@ def payload() -> dict:
         entries.append({
             "id": e["id"], "glyph": e["glyph"], "codepoint": e["codepoint"], "term": e["term"],
             "definition": e["definition"], "rationale": e.get("rationale", ""), "family": e["family"],
-            "larger": e["connected_to"]["larger"], "siblings": e["connected_to"]["siblings"],
-            "smaller": e["connected_to"]["smaller"],
             "sources": [s["bibkey"] for s in e.get("sources", [])], "x": x, "y": y,
             "label": MAP_LABEL.get(e["id"], e["term"]),
         })
-    by_id = {e["id"]: e for e in entries}
-    for (parent, _), (child, _) in zip(GUIDED_PATH, GUIDED_PATH[1:]):
-        if parent not in by_id or child not in by_id or (
-            child not in by_id[parent]["smaller"] and parent not in by_id[child]["larger"]
-        ):
-            raise SystemExit(f"Missing guided path relation: {parent} → {child}")
     return {
         "version": data["version"], "license": data["license"], "entries": entries,
         "sources": sorted(sources.values(), key=lambda s: (s["year"], s["label"])),
         "families": [{"family": f, "title": t, "x": cx, "y": y + 0.9} for f, t, cx, y, _, _ in LAYOUT],
-        "guided_path": GUIDED_PATH,
     }
 
 TOUR = [
-    {"title": "The Isoglyphs explorer", "text": "Isoglyphs are 32 glyphs for the structures that recur across complex systems. This page shows what each one means and how they connect."},
-    {"sel": "#view", "title": "The map", "text": "The 32 glyphs, grouped by family around the root, ⊕ complex system. Click a glyph to select it; its related entries stay highlighted."},
-    {"sel": "#panel", "title": "Details", "text": "The selected glyph's definition, why it has this shape, how to write it on first use, its related entries and the work that defines it."},
+    {"title": "The Isoglyphs explorer", "text": "Isoglyphs are 32 glyphs for the cybernetic patterns that recur across complex systems. This page shows what each one means and where the idea comes from."},
+    {"sel": "#view", "title": "The map", "text": "The 32 glyphs, grouped by family around the root, ⊕ complex system. Click a glyph to select it."},
+    {"sel": "#panel", "title": "Details", "text": "The selected glyph's definition, why it has this shape, how to write it on first use and the work that defines it."},
     {"sel": "nav.tabs", "title": "Other views", "text": "Switch to the full dictionary as a table, or to a timeline of the sources."},
     {"sel": ".toolbar", "title": "Search and filter", "text": "Search terms, definitions and authors, or hide families you don't need."},
-    {"sel": ".guided", "title": "A guided path", "text": "New here? Follow one feedback loop through the dictionary, step by step."},
     {"sel": "a.pagelink", "title": "Write and practise", "text": "Write prose with isoglyphs in the editor, or learn them in Learn. The agent skill lets an AI model gloss for you. Replay this tour with the Tour button."},
 ]
 
@@ -178,7 +163,7 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isoglyphs explorer</title>
-<meta name="description" content="Explore the Isoglyphs dictionary: 32 glyphs for cybernetic and complex-systems structures, how they connect, and the works that define them.">
+<meta name="description" content="Explore the Isoglyphs dictionary: 32 glyphs for the cybernetic patterns that recur across complex systems, and the works that define them.">
 <style>
 @font-face { font-family: "Isoglyphs"; src: url("fonts/Isoglyphs-Regular.woff2") format("woff2"); font-display: swap; }
 :root {
@@ -278,7 +263,7 @@ tr.row { cursor: pointer; } tr.row:hover { background: var(--region); }
 <body>
 <header>
   <h1><span class="g" aria-hidden="true">⊕</span>Isoglyphs explorer</h1>
-  <p>32 glyphs for the structures that recur across complex systems, how they connect, and where each idea comes from.</p>
+  <p>32 glyphs for the cybernetic patterns that recur across complex systems, and where each idea comes from.</p>
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" aria-selected="true" data-view="map">Map</button>
     <button role="tab" aria-selected="false" data-view="list">Dictionary</button>
@@ -289,10 +274,6 @@ tr.row { cursor: pointer; } tr.row:hover { background: var(--region); }
   <a class="pagelink" href="agent.html">Agent skill</a>
   <button class="tourbtn" id="tourbtn">Tour</button>
 </header>
-<details class="guided">
-  <summary>Follow a feedback loop through the dictionary</summary>
-  <ol id="guided-path"></ol>
-</details>
 <div class="toolbar">
   <input type="search" id="q" placeholder="Search terms, definitions, authors…" aria-label="Search the dictionary">
   <label><input type="checkbox" id="showsrc" checked> show sources on the map</label>
@@ -304,7 +285,6 @@ tr.row { cursor: pointer; } tr.row:hover { background: var(--region); }
 </main>
 <footer>
   Isoglyphs dictionary version <span id="ver"></span>, <span id="lic"></span>. Glyphs are standard Unicode characters, shown here in the Isoglyphs companion font (SIL Open Font License).
-  Every entry is part of ⊕ complex system; select one to highlight the entries it connects to.
   Sources name the work that defines each concept; links go to the publisher's record where one exists.
 </footer>
 <template id="preprint">__CITE__</template>
@@ -331,18 +311,6 @@ const el = (tag, attrs = {}, ...kids) => {
 };
 const esc = s => s;
 
-for (const [id, explanation] of D.guided_path) {
-  const entry = E[id];
-  document.getElementById("guided-path").append(el("li", {},
-    el("strong", {}, entry.term, " ", el("span", { class: "g", "aria-hidden": "true" }, entry.glyph)),
-    el("p", {}, explanation),
-    el("p", {}, entry.definition),
-    entry.sources.map(key => {
-      const source = S[key];
-      return el("p", { class: "ref" },
-        source.link ? el("a", { href: source.link }, source.reference) : source.reference);
-    })));
-}
 
 function matches(e) {
   if (state.off.has(e.family)) return false;
@@ -351,16 +319,10 @@ function matches(e) {
   const src = e.sources.map(k => S[k].reference).join(" ");
   return [e.term, e.definition, e.rationale, e.glyph, e.family, src].join(" ").toLowerCase().includes(q);
 }
-function neighbours(id) {
-  const e = E[id], out = new Set([id, ...e.larger, ...e.smaller, ...e.siblings]);
-  for (const o of D.entries) if (o.larger.includes(id) || o.smaller.includes(id) || o.siblings.includes(id)) out.add(o.id);
-  return out;
-}
 
 // ---------- map ----------
 function drawMap() {
   const svg = el("svg", { viewBox: "-11.3 -7.6 22.6 13.9", role: "img", "aria-label": "Map of the Isoglyphs dictionary, grouped by family around complex system" });
-  const nb = state.sel ? neighbours(state.sel) : null;
   for (const f of D.families)
     svg.append(el("text", { class: "heading" + (state.off.has(f.family) ? " dim" : ""), x: f.x, y: -f.y }, f.title));
   // The root, drawn as the paper's centre box.
@@ -369,7 +331,7 @@ function drawMap() {
     const centre = e.id === root.id, [x, y] = [e.x, -e.y];
     const src = e.sources.map(k => S[k].label).join("; ");
     const g = el("g", {
-      class: "node" + (centre ? " root" : "") + (state.sel === e.id ? " selected" : "") + ((nb && !nb.has(e.id)) || !matches(e) ? " dim" : ""),
+      class: "node" + (centre ? " root" : "") + (state.sel === e.id ? " selected" : "") + (!matches(e) ? " dim" : ""),
       tabindex: 0, role: "button", "aria-label": `${e.term}, ${e.glyph}`,
       onclick: () => select(e.id), onkeydown: ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(e.id); } },
     }, el("title", {}, `${e.glyph} ${e.term}`));
@@ -378,8 +340,7 @@ function drawMap() {
         el("text", { class: "rootlbl", x: 0, y: -1.05 }, "DICTIONARY ROOT"),
         el("text", { class: "glyph", x: 0, y: -.35, style: "font-size:1.05px" }, e.glyph),
         el("text", { class: "term", x: 0, y: .42, style: "font-size:.42px;font-weight:600" }, e.label),
-        el("text", { class: "note", x: 0, y: .95 }, "All other entries link to this root"),
-        el("text", { class: "src", x: 0, y: 1.35 }, src));
+        el("text", { class: "src", x: 0, y: 1.1 }, src));
     } else {
       const lines = [e.label];
       const lh = .36, h = 1.05 + lines.length * lh + (src ? .3 : 0);
@@ -432,8 +393,8 @@ function drawPanel() {
         el("p", {}, "Load the glossing skill into your agent and have it mark up a text for you to check."),
         el("a", { href: "agent.html" }, "Get the agent skill →")),
       el("h2", {}, "How to read the map"),
-      el("p", {}, "Each glyph is an isoglyph: one Unicode character for one structure that recurs across domains, such as ↺ feedback loop or ⇢ delay. The headings group them into families, around the dictionary root ⊕ complex system."),
-      el("p", {}, "Select a glyph to see its definition, the work that defines it and the entries it connects to; those stay highlighted on the map. A ⇀ causal relation, for example, is part of a ↺ feedback loop and can be qualified by a ⇢ delay."),
+      el("p", {}, "Each glyph is an isoglyph: one Unicode character for one pattern that recurs across domains, such as ↺ feedback loop or ⇢ delay. The headings group them into families, around the dictionary root ⊕ complex system."),
+      el("p", {}, "Select a glyph to see its definition, why it has this shape, how to write it on first use and the work that defines it."),
       el("p", {}, "The grey line under each term names the work associated with the concept."),
       el("h3", {}, "The pairing rule"),
       el("p", { class: "example" }, "The first time a glyph appears in a text it stands next to its term, as in “body temperature stays within bounds through balancing feedback (homeostasis ", el("span", { class: "g" }, "⇌"), ")”. After that the glyph can appear alone.")));
@@ -441,9 +402,6 @@ function drawPanel() {
   }
   const e = E[state.sel];
   const copy = el("button", { class: "copy", onclick: async ev => { try { await navigator.clipboard.writeText(e.glyph); ev.target.textContent = "copied"; setTimeout(() => ev.target.textContent = "copy glyph", 1200); } catch (_) {} } }, "copy glyph");
-  const rel = (label, ids) => ids.filter(i => E[i]).length ? [el("h3", {}, label), el("div", { class: "chips" }, ids.map(chip))] : [];
-  const smallerOf = D.entries.filter(o => o.larger.includes(e.id)).map(o => o.id);
-  const smaller = [...new Set([...e.smaller, ...smallerOf])];
   p.append(...[
     el("div", { class: "big", "aria-hidden": "true" }, e.glyph),
     el("h2", {}, e.term, copy),
@@ -452,7 +410,6 @@ function drawPanel() {
     e.rationale ? [el("h3", {}, "Why this shape"), el("p", {}, e.rationale)] : null,
     el("h3", {}, "First use in a text"),
     el("p", { class: "example" }, `… (${e.term.split(" / ")[0]} `, el("span", { class: "g" }, e.glyph), ") …"),
-    ...rel("Part of", e.larger), ...rel("Siblings", e.siblings), ...rel("Contains", smaller),
     e.sources.length ? [el("h3", {}, e.sources.length > 1 ? "Sources" : "Source"),
       e.sources.map(k => el("p", { class: "ref" }, S[k].reference, S[k].link ? [" ", el("a", { href: S[k].link, target: "_blank", rel: "noopener", class: "lnk" }, S[k].link.includes("doi.org") ? "DOI ↗" : "link ↗")] : null))] : null,
     el("p", { style: "margin-top:1.2rem" }, el("button", { class: "chip", onclick: () => select(null) }, "← back to overview")),

@@ -25,7 +25,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from build.build_specimen import GERD  # noqa: E402
+# Example for "Load example": the glossed GERD passage from the paper ("Reading in Systems",
+# Examples section), which follows the pairing rule. The specimen keeps the chapter's version.
+EXAMPLE = (
+    "Each government could only infer the true intentions of the others from their actions, since none had access to the others' decision process (black box ■). Information ⓘ was shared at the highest levels of the respective hierarchies, and at first the arrangement between the governments (feedback loop ↺) was stable. It stayed within the tolerance limits of each, absorbing the seasonal changes in the Nile's flow (homeostasis ⇌). Eventually an internal crisis in Sudan disrupted this information sharing. The arrangement became fragile ⊗, schedules started to slip (delay ⇢), and misunderstandings carried over from one season to the next (path dependence ⋔)."
+)
 from build import preprint  # noqa: E402
 from build.tour import inject as inject_tour  # noqa: E402
 
@@ -45,7 +49,7 @@ def payload() -> dict:
         })
     if len({e["glyph"] for e in entries}) != len(entries):
         raise SystemExit("Duplicate glyphs in data/dictionary.json")
-    return {"version": data["version"], "license": data["license"], "entries": entries, "example": GERD}
+    return {"version": data["version"], "license": data["license"], "entries": entries, "example": EXAMPLE}
 
 
 def unicode_range(entries: list[dict]) -> str:

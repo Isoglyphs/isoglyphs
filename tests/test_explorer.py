@@ -20,9 +20,8 @@ def test_built_explorer_covers_dictionary():
     assert [entry["id"] for entry in payload["entries"]] == [
         entry["id"] for entry in dictionary["entries"]
     ]
-    assert [entry_id for entry_id, _ in payload["guided_path"]] == [
-        "complex-system", "feedback-loop", "causal", "delay"
-    ]
+    assert "guided_path" not in payload
+    assert not any(k in entry for entry in payload["entries"] for k in ("larger", "siblings", "smaller"))
     source_keys = {source["key"] for source in payload["sources"]}
     assert source_keys == {
         source["bibkey"] for entry in dictionary["entries"] for source in entry["sources"]

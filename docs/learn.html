@@ -207,7 +207,7 @@ function draw() {
   document.getElementById("ask").textContent = DRILLS[d];
   const prompt = document.getElementById("prompt");
   if (d === "name") prompt.replaceChildren(settings.small
-    ? el("p", { class: "inline" }, "In the passage the structure is marked ( ", el("span", { class: "g" }, t.glyph), " ) on its first appearance.")
+    ? el("p", { class: "inline" }, "In the passage the pattern is marked ( ", el("span", { class: "g" }, t.glyph), " ) on its first appearance.")
     : el("span", { class: "big", "aria-label": "glyph " + t.codepoint }, t.glyph));
   else if (d === "find") prompt.replaceChildren(el("span", { class: "term" }, t.term));
   else prompt.replaceChildren(el("p", { class: "def" }, t.definition));

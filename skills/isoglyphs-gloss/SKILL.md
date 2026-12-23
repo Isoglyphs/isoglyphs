@@ -1,21 +1,21 @@
 ---
 name: isoglyphs-gloss
-description: Gloss a text with Isoglyphs, the inline glyph notation for cybernetic and systems structure. Use when asked to gloss, annotate or mark up a passage, article, lecture text or chapter with isoglyphs, to check an existing gloss against the pairing rule, or to set up the Isoglyphs font so a glossed text displays properly (Obsidian, web, Typst, LaTeX, Word). Reads the dictionary from data/dictionary.json in the Isoglyphs repository.
+description: Gloss a text with Isoglyphs, the inline glyph notation for cybernetic and systems patterns. Use when asked to gloss, annotate or mark up a passage, article, lecture text or chapter with isoglyphs, to check an existing gloss against the pairing rule, or to set up the Isoglyphs font so a glossed text displays properly (Obsidian, web, Typst, LaTeX, Word). Reads the dictionary from data/dictionary.json in the Isoglyphs repository.
 ---
 
 # Isoglyphs glossing
 
 Glossing a text means placing isoglyphs inline in the prose, next to the passages
-where a cybernetic structure is at work, so that a reader can recognise the same
-structure across texts from different fields. The glosser adds a layer of claims
-about structure on top of the text. The text itself stays as written.
+where a cybernetic pattern is at work, so that a reader can recognise the same
+pattern across texts from different fields. The glosser adds a layer of claims
+about patterns on top of the text. The text itself stays as written.
 
 This skill lets an AI model act as the glosser. Use it only when the model knows the
 domain of the text well enough to defend each reading. If it doesn't, say so and
 gloss only what you are sure of, or decline.
 
 A gloss is one observer's reading. No gloss is neutral, and another glosser may
-focus on a different structure in the same passage. That is expected: the gloss
+focus on a different pattern in the same passage. That is expected: the gloss
 table (see Output) is there so a human can check and dispute each reading.
 
 ## The dictionary
@@ -33,7 +33,7 @@ glyphs. Load it before glossing and use, for each entry:
 - `definition`: the meaning. Gloss only when the passage fits the definition in its
   technical sense, not just the everyday sense of the word ("homeostasis" means a
   system kept within tolerance by balancing feedback, not any calm period)
-- `family` and `connected_to`: how entries relate (larger, smaller, siblings)
+- `family`: the group the entry belongs to (see the table below)
 
 The 32 entries fall into nine families, each making a different kind of claim:
 
@@ -55,7 +55,7 @@ and the one-page reader's cheat sheet is `cheatsheet/isoglyphs_cheatsheet.pdf`.
 ## Rules
 
 1. **Pairing rule.** The first time a glyph appears in a text, put it next to its term.
-   - If the text doesn't name the structure, add the term and glyph in parentheses
+   - If the text doesn't name the pattern, add the term and glyph in parentheses
      after the passage: "whatever the seasonal changes of the Nile (homeostasis ⇌)".
    - If the text already uses the term, add only the glyph after it: "fragile (⊗)",
      "Information (ⓘ)".
@@ -63,13 +63,13 @@ and the one-page reader's cheat sheet is `cheatsheet/isoglyphs_cheatsheet.pdf`.
 3. **Long texts.** Pair each glyph again at the start of every new chapter or major
    section, so the meaning is re-established.
 4. **Combinations.** Glyphs can stand together when a passage shows more than one
-   structure at once, for example "∷ ↺" for a decentralised system with feedback.
+   pattern at once, for example "∷ ↺" for a decentralised system with feedback.
    Keep combinations short; two glyphs is usually enough.
 5. **Defend every gloss.** A gloss is an interpretative claim. Make it only if you can
-   say in words why the passage shows that structure. If you can't, leave it out.
-6. **Gloss sparingly.** Gloss the passages that carry the structure of the account,
-   not every sentence. The aim is to attenuate the text's detail to its main
-   structural patterns, so too many glosses defeat the purpose.
+   say in words why the passage shows that pattern. If you can't, leave it out.
+6. **Gloss sparingly.** Gloss the passages that carry the main patterns of the account,
+   not every sentence. The aim is to attenuate the text's detail to those
+   patterns, so too many glosses defeat the purpose.
 7. **Observer glyphs are about the view, not the system.** ⊙ observer, ⬚ boundary,
    □ white box and ■ black box say what the observer can see or where they drew the
    line. Use them when the text is about access, knowledge or framing, not to describe
@@ -80,8 +80,8 @@ and the one-page reader's cheat sheet is `cheatsheet/isoglyphs_cheatsheet.pdf`.
 ## Procedure
 
 1. Load `data/dictionary.json`.
-2. Read the whole text first. Note the structures it describes, paragraph by paragraph.
-3. For each candidate gloss, check the definition and the `connected_to` relations.
+2. Read the whole text first. Note the patterns it describes, paragraph by paragraph.
+3. For each candidate gloss, check the definition.
    Prefer the most specific entry that fits (for example ⇊ attenuation rather than the
    general ⇀ causal).
 4. Insert the glosses, applying the pairing rule in reading order.

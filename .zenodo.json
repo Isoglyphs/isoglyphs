@@ -1,7 +1,7 @@
 {
   "title": "Isoglyphs: companion font and dictionary for an inline cybernetic notation",
   "upload_type": "software",
-  "description": "A versioned dictionary of 32 glyphs for cybernetic and complex-systems structures, used inline in prose, with an open companion font that redraws the standard Unicode code points. Includes the confusability reports, an interactive dictionary explorer, a reader's cheat sheet and an agentic glossing skill. The font is licensed under the SIL Open Font License 1.1 and the dictionary data under CC BY 4.0.",
+  "description": "A versioned dictionary of 32 glyphs for cybernetic and complex-systems patterns, used inline in prose, with an open companion font that redraws the standard Unicode code points. Includes the confusability reports, an interactive dictionary explorer, a reader's cheat sheet and an agentic glossing skill. The font is licensed under the SIL Open Font License 1.1 and the dictionary data under CC BY 4.0.",
   "creators": [
     { "name": "Angelov, Boyan" }
   ],

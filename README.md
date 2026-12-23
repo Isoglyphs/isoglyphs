@@ -1,6 +1,6 @@
 # Isoglyphs
 
-An open companion font and versioned dictionary for **Isoglyphs**, a notation of 32 glyphs used inline in prose for cybernetic and complex-systems concepts (feedback loop ↺, delay ⇢, black box ■, …). The notation comes from the chapter "A Metalanguage" in Boyan Angelov's *Study of Progress*, where the dictionary is framed as a metalanguage for complexity. The name pairs *iso* ("same") with *glyph*: the same mark for the same structure, in any domain.
+An open companion font and versioned dictionary for **Isoglyphs**, a notation of 32 glyphs used inline in prose for cybernetic and complex-systems concepts (feedback loop ↺, delay ⇢, black box ■, …). The notation comes from the chapter "A Metalanguage" in Boyan Angelov's *Study of Progress*, where the dictionary is framed as a metalanguage for complexity. The name pairs *iso* ("same") with *glyph*: the same mark for the same pattern, in any domain.
 
 ## Cite
 
@@ -14,9 +14,9 @@ The font redraws existing standard Unicode code points (no Private Use Area), so
 
 ## Interactive explorer
 
-[`docs/index.html`](docs/index.html) is an interactive page for exploring the dictionary: a map of all 32 glyphs and how they connect, a searchable dictionary table, and a timeline of the works that define each concept. Select a glyph to see its definition, the reasoning behind its shape, an example of first use, its related entries and its source with a link to the publisher's record.
+[`docs/index.html`](docs/index.html) is an interactive page for exploring the dictionary: a map of all 32 glyphs grouped by family, a searchable dictionary table, and a timeline of the works that define each concept. Select a glyph to see its definition, the reasoning behind its shape, an example of first use and its source with a link to the publisher's record.
 
-![Walkthrough: selecting feedback loop and delay on the map, showing sibling relations, searching the dictionary and opening the sources timeline](docs/media/explorer.gif)
+![Walkthrough: selecting glyphs on the map, searching the dictionary and opening the sources timeline (recorded before 2026-12-23, when the explorer still showed relations between entries)](docs/media/explorer.gif)
 
 [Video (MP4)](docs/media/explorer.mp4) · [Screenshot](docs/media/explorer.png)
 
