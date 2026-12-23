@@ -4,7 +4,7 @@ An open companion font and versioned dictionary for **Isoglyphs**, a notation of
 
 ## Cite
 
-> Angelov, B., & Espinosa, A. (2026). *Reading in Systems: An Inline Glyph Notation for Recognising Structure Across Domains* (Version 1.0.0) [Preprint]. Zenodo. <https://doi.org/10.5281/zenodo.24978653>
+> Angelov, B., & Espinosa, A. (2026). *Reading in Systems: An Inline Glyph Notation for Recognising Patterns Across Domains* (Version 1.1.0) [Preprint]. Zenodo. <https://doi.org/10.5281/zenodo.24978652>
 
 ## About
 

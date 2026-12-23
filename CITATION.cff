@@ -25,7 +25,7 @@ repository-code: "https://github.com/Isoglyphs/isoglyphs"
 preferred-citation:
   type: article
   status: preprint
-  title: "Reading in Systems: An Inline Glyph Notation for Recognising Structure Across Domains"
+  title: "Reading in Systems: An Inline Glyph Notation for Recognising Patterns Across Domains"
   authors:
     - family-names: Angelov
       given-names: Boyan
@@ -34,7 +34,7 @@ preferred-citation:
       given-names: Angela
       orcid: "https://orcid.org/0000-0002-5200-7613"
   year: 2026
-  version: "1.0.0"
-  doi: 10.5281/zenodo.24978653
+  version: "1.1.0"
+  doi: 10.5281/zenodo.24978652
   repository: Zenodo
 # At the first public release: add identifiers (the Zenodo concept DOI).

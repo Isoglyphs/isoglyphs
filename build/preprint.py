@@ -2,11 +2,11 @@
 
 This is the one place to update when a new version is deposited on Zenodo.
 """
-TITLE = "Reading in Systems: An Inline Glyph Notation for Recognising Structure Across Domains"
+TITLE = "Reading in Systems: An Inline Glyph Notation for Recognising Patterns Across Domains"
 AUTHORS = "Angelov, B., & Espinosa, A."
 YEAR = 2026
-VERSION = "1.0.0"
-DOI = "10.5281/zenodo.24978653"
+VERSION = "1.1.0"
+DOI = "10.5281/zenodo.24978652"  # concept DOI: resolves to the latest version
 URL = f"https://doi.org/{DOI}"
 
 REFERENCE = (f'{AUTHORS} ({YEAR}). {TITLE} (Version {VERSION}) [Preprint]. Zenodo. '

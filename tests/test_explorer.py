@@ -76,7 +76,7 @@ def test_built_learning_page_covers_dictionary():
 
 def test_preprint_is_cited_everywhere():
     for path in ("docs/index.html", "docs/editor.html", "docs/learn.html", "docs/agent.html", "README.md", "CITATION.cff"):
-        assert "10.5281/zenodo.24978653" in (ROOT / path).read_text(encoding="utf-8"), path
+        assert "10.5281/zenodo.24978652" in (ROOT / path).read_text(encoding="utf-8"), path
 
 
 def test_published_skill_is_self_contained():
